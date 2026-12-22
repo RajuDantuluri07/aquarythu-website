@@ -18,6 +18,9 @@ export default function Hero() {
             Manage ponds, feed, water quality, sampling, harvests and farm records — all in one app.
           </p>
           <div className="hero-cta-group">
+            <a href="https://app.aquarythu.com/login" className="hero-start-free">
+              Start free
+            </a>
             <a
               href="https://play.google.com/store/apps/details?id=com.aquarythu.app&hl=en_IN"
               className="play-store-badge-link"
@@ -161,9 +164,31 @@ export default function Hero() {
 
         .hero-cta-group {
           display: flex;
+          align-items: center;
           justify-content: center;
+          flex-wrap: wrap;
           gap: 16px;
           margin-top: 28px;
+        }
+
+        .hero-start-free {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          height: 64px;
+          padding: 0 36px;
+          font-family: var(--font-main);
+          font-size: 18px;
+          font-weight: 600;
+          color: #ffffff;
+          background: var(--color-primary);
+          border-radius: 12px;
+          transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .hero-start-free:hover {
+          background: var(--color-primary-hover);
+          transform: translateY(-2px);
         }
 
         .play-store-badge-link {
@@ -308,6 +333,12 @@ export default function Hero() {
           }
           .play-store-badge-link {
             justify-content: center;
+          }
+          .hero-start-free {
+            height: 56px;
+            width: 100%;
+            max-width: 280px;
+            align-self: center;
           }
 
           .play-store-badge {

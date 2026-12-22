@@ -6,7 +6,7 @@ export default function FAQ() {
 
   // Answer-engine friendly: each answer opens with a direct one-sentence
   // answer and stands on its own without the question. Keep every claim true
-  // for the live product; pricing details live in the app, not here.
+  // for the live product; prices here must match /pricing and the app (app_config pricing).
   const faqs = [
     {
       question: "What is AquaRythu?",
@@ -18,7 +18,7 @@ export default function FAQ() {
     },
     {
       question: "Is AquaRythu free to use?",
-      answer: "Yes, you can start free at app.aquarythu.com. Daily pond records and Smart Feed are free; paid plans add advanced reports and analytics for larger farms."
+      answer: "Yes, you can start free at app.aquarythu.com. Daily pond records and Smart Feed are free for 1 farm and 2 ponds. Paid plans add supplements, crop reports and profit analytics: Crop Pass ₹99 per crop, PRO ₹299 per year and Enterprise ₹999 per year."
     },
     {
       question: "What is the difference between blind feeding and Smart Feed?",
@@ -46,7 +46,7 @@ export default function FAQ() {
     },
     {
       question: "Which devices does AquaRythu run on?",
-      answer: "AquaRythu runs in the web browser of any smartphone, tablet or computer at app.aquarythu.com, with no installation needed."
+      answer: "AquaRythu is available as an Android app on Google Play and as a web app at app.aquarythu.com in any phone, tablet or computer browser."
     }
   ];
 

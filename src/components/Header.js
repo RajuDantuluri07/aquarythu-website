@@ -1,24 +1,61 @@
+"use client";
+import { useState } from 'react';
+import Link from 'next/link';
+
 export default function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = () => setMenuOpen(false);
+
   return (
     <header className="header">
       <div className="container header-container">
-        <a href="/" className="logo">
+        <Link href="/" className="logo" onClick={closeMenu}>
           <img src="/logo.png" alt="AquaRythu" width={160} height={48} />
-        </a>
+        </Link>
+
+        <nav className="header-nav" aria-label="Main navigation">
+          <Link href="/how-it-works">How It Works</Link>
+          <Link href="/#features">Features</Link>
+          <Link href="/pricing">Pricing</Link>
+          <Link href="/about">About</Link>
+          <Link href="/contact">Contact</Link>
+        </nav>
 
         <div className="header-actions">
-          <a
-            href="https://play.google.com/store/apps/details?id=com.aquarythu.app&hl=en_IN"
-            className="header-play-store"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img src="/google-play-badge.png" alt="Get it on Google Play" width={135} height={40} />
-          </a>
           <a href="https://app.aquarythu.com/login" className="header-login">Log in</a>
-          <a href="https://app.aquarythu.com/" className="header-cta">Start free trial</a>
+          <a href="https://app.aquarythu.com/login" className="header-cta">Start free</a>
+          <button
+            type="button"
+            className="mobile-menu-btn"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav"
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              {menuOpen ? (
+                <path d="M6 6l12 12M6 18L18 6" />
+              ) : (
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              )}
+            </svg>
+          </button>
         </div>
       </div>
+
+      {menuOpen && (
+        <nav id="mobile-nav" className="mobile-nav" aria-label="Mobile navigation">
+          <div className="container mobile-nav-inner">
+            <Link href="/how-it-works" onClick={closeMenu}>How It Works</Link>
+            <Link href="/#features" onClick={closeMenu}>Features</Link>
+            <Link href="/pricing" onClick={closeMenu}>Pricing</Link>
+            <Link href="/about" onClick={closeMenu}>About</Link>
+            <Link href="/contact" onClick={closeMenu}>Contact</Link>
+            <a href="https://app.aquarythu.com/login" onClick={closeMenu}>Log in</a>
+            <a href="https://app.aquarythu.com/login" onClick={closeMenu} className="mobile-cta">Start free</a>
+          </div>
+        </nav>
+      )}
 
       <style>{`
         .header {
@@ -48,26 +85,30 @@ export default function Header() {
           width: auto;
         }
 
+        .header-nav {
+          display: flex;
+          align-items: center;
+          gap: 24px;
+        }
+
+        .header-nav a {
+          font-family: var(--font-main);
+          font-size: 15px;
+          font-weight: 500;
+          color: #52647A;
+          white-space: nowrap;
+          transition: color 0.2s ease;
+        }
+
+        .header-nav a:hover,
+        .header-nav a:focus-visible {
+          color: #0B1B33;
+        }
+
         .header-actions {
           display: flex;
           align-items: center;
           gap: 12px;
-        }
-
-        .header-play-store {
-          display: inline-flex;
-          align-items: center;
-          transition: opacity 0.2s ease;
-        }
-
-        .header-play-store:hover {
-          opacity: 0.85;
-        }
-
-        .header-play-store img {
-          height: 40px;
-          width: auto;
-          display: block;
         }
 
         .header-login {
@@ -86,19 +127,78 @@ export default function Header() {
         }
 
         .header-cta {
+          white-space: nowrap;
           font-family: var(--font-main);
           font-size: 15px;
-          font-weight: 700;
+          font-weight: 600;
           color: #ffffff;
-          background: var(--color-primary-strong);
+          background: var(--color-primary);
           padding: 10px 18px;
           border-radius: 10px;
-          white-space: nowrap;
           transition: background 0.2s ease;
         }
 
         .header-cta:hover {
-          background: #0068BD;
+          background: var(--color-primary-hover);
+        }
+
+        .mobile-nav-inner a.mobile-cta {
+          background: var(--color-primary);
+          color: #ffffff;
+          text-align: center;
+          border-radius: 10px;
+          margin-top: 8px;
+          font-weight: 600;
+        }
+
+        .mobile-menu-btn {
+          display: none;
+          align-items: center;
+          justify-content: center;
+          background: transparent;
+          border: 1px solid var(--color-border);
+          border-radius: 8px;
+          padding: 6px;
+          color: #0B1B33;
+          cursor: pointer;
+        }
+
+        .mobile-nav {
+          display: none;
+          background: #ffffff;
+          border-top: 1px solid rgba(0, 0, 0, 0.06);
+          padding: 12px 0 16px;
+        }
+
+        .mobile-nav-inner {
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+        }
+
+        .mobile-nav-inner a {
+          font-family: var(--font-main);
+          font-size: 16px;
+          font-weight: 500;
+          color: #0B1B33;
+          padding: 10px 4px;
+          border-bottom: 1px solid #f1f5f9;
+        }
+
+        .mobile-nav-inner a:last-child {
+          border-bottom: none;
+        }
+
+        @media (max-width: 960px) {
+          .header-nav {
+            display: none;
+          }
+          .mobile-menu-btn {
+            display: inline-flex;
+          }
+          .mobile-nav {
+            display: block;
+          }
         }
 
         @media (max-width: 768px) {
@@ -109,15 +209,12 @@ export default function Header() {
             margin-left: auto;
             gap: 6px;
           }
-          .header-play-store img {
-            height: 32px;
-          }
           .header-login {
             padding: 8px 8px;
             font-size: 14px;
           }
           .header-cta {
-            padding: 8px 12px;
+            padding: 8px 14px;
             font-size: 14px;
           }
         }
@@ -128,9 +225,6 @@ export default function Header() {
           }
           .logo img {
             height: 32px;
-          }
-          .header-play-store img {
-            height: 28px;
           }
         }
       `}</style>

@@ -9,6 +9,7 @@ import { SITE_URL } from '@/lib/site';
 const PAGES = [
   { path: '', lastModified: '2026-11-17', changeFrequency: 'weekly', priority: 1 },
   { path: '/how-it-works', lastModified: '2026-11-17', changeFrequency: 'monthly', priority: 0.9 },
+  { path: '/pricing', lastModified: '2026-12-22', changeFrequency: 'monthly', priority: 0.9 },
   { path: '/about', lastModified: '2026-11-17', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/contact', lastModified: '2026-11-17', changeFrequency: 'yearly', priority: 0.6 },
   { path: '/privacy', lastModified: '2026-11-17', changeFrequency: 'yearly', priority: 0.3 },
