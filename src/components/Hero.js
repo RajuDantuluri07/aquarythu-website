@@ -414,6 +414,28 @@ export default function Hero() {
             padding-right: 20px;
           }
         }
+
+        /* Desktop: text on the left, pond demo card on the right. Mobile/tablet stay stacked. */
+        @media (min-width: 969px) {
+          .hero-section { padding-top: 64px; padding-bottom: 48px; }
+          .hero-container {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            align-items: center;
+            column-gap: 56px;
+            row-gap: 40px;
+            text-align: left;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 32px;
+          }
+          .hero-content { align-items: flex-start; max-width: none; margin-bottom: 0; }
+          .hero-title { text-align: left; font-size: clamp(40px, 4.6vw, 60px); }
+          .hero-te { text-align: left; }
+          .hero-cta-group { justify-content: flex-start; }
+          .hero-visual { padding: 0; margin-top: 0; justify-content: flex-end; }
+          .platform-stats { grid-column: 1 / -1; max-width: 1000px; margin-top: 8px; }
+        }
       `}</style>
     </section>
   );
