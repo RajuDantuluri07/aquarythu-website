@@ -16,8 +16,7 @@ export default function Hero() {
         <div className="hero-content">
           <h1 className="hero-title">
             <span className="hero-title-line"><L en="Know your feed." te="మీ ఫీడ్ తెలుసుకోండి." /></span>
-            <span className="hero-title-line"><L en="Know your FCR." te="మీ FCR తెలుసుకోండి." /></span>
-            <span className="hero-title-line highlight-blue"><L en="Know your profit." te="మీ లాభం తెలుసుకోండి." /></span>
+            <span className="hero-title-line highlight-blue"><L en="FCR. Profit." te="FCR. లాభం." /></span>
           </h1>
           <p className="hero-subtitle">
             <L
