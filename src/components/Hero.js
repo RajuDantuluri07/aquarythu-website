@@ -19,6 +19,12 @@ export default function Hero() {
             <span className="hero-title-line"><L en="Know your FCR." te="మీ FCR తెలుసుకోండి." /></span>
             <span className="hero-title-line highlight-blue"><L en="Know your profit." te="మీ లాభం తెలుసుకోండి." /></span>
           </h1>
+          <p className="hero-subtitle">
+            <L
+              en="Smart feed management, check-tray monitoring, shrimp growth and water quality — all your ponds in one app."
+              te="స్మార్ట్ ఫీడ్ నిర్వహణ, చెక్ ట్రే పర్యవేక్షణ, రొయ్యల పెరుగుదల, నీటి నాణ్యత — మీ అన్ని చెరువులు ఒకే యాప్‌లో."
+            />
+          </p>
           <div className="hero-cta-group">
             <a href="https://app.aquarythu.com/login" className="hero-start-free">
               <L en="Start free" te="ఉచితంగా ప్రారంభించండి" />
@@ -436,6 +442,7 @@ export default function Hero() {
           .hero-content { align-items: flex-start; max-width: none; margin-bottom: 0; }
           .hero-title { text-align: left; font-size: clamp(40px, 4.6vw, 60px); }
           .hero-te { text-align: left; }
+          .hero-subtitle { text-align: left; margin-left: 0; margin-right: 0; max-width: 520px; }
           .hero-cta-group { justify-content: flex-start; }
           .hero-visual { padding: 0; margin-top: 0; justify-content: flex-end; }
           .platform-stats { grid-column: 1 / -1; max-width: 1000px; margin-top: 8px; }
