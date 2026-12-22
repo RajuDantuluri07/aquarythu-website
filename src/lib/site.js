@@ -6,6 +6,9 @@
 export const SITE_URL = 'https://aquarythu.com';
 export const SITE_NAME = 'AquaRythu';
 export const SUPPORT_EMAIL = 'support@aquarythu.com';
+export const WHATSAPP_NUMBER = '918179363691';
+export const WHATSAPP_MESSAGE = 'Hi AquaRythu, I have a question about the app.';
+export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 export const APP_URL = 'https://app.aquarythu.com/';
 
 export const OG_IMAGE = {

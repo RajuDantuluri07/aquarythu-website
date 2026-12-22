@@ -4,6 +4,7 @@ import SocialProof from '@/components/SocialProof';
 import DayOnFarm from '@/components/DayOnFarm';
 import Features from '@/components/Features';
 import FAQ from '@/components/FAQ';
+import CtaBand from '@/components/CtaBand';
 import Footer from '@/components/Footer';
 
 export default function Home() {
@@ -15,6 +16,7 @@ export default function Home() {
       <DayOnFarm />
       <Features />
       <FAQ />
+      <CtaBand />
 
       <Footer />
     </main>
