@@ -7,6 +7,7 @@ export default function Features() {
   const categories = [
     {
       id: 'Feed & Growth',
+      accent: '#017FE3', accentBg: 'rgba(1, 127, 227, 0.10)',
       features: [
         {
           title: "Blind Feed Generation",
@@ -48,6 +49,7 @@ export default function Features() {
     },
     {
       id: 'Farm Operations',
+      accent: '#0E9F6E', accentBg: 'rgba(14, 159, 110, 0.10)',
       features: [
         {
           title: "Water Intelligence",
@@ -89,6 +91,7 @@ export default function Features() {
     },
     {
       id: 'Business & Management',
+      accent: '#E8710A', accentBg: 'rgba(232, 113, 10, 0.10)',
       features: [
         {
           title: "Profitability Tracking",
@@ -170,6 +173,7 @@ export default function Features() {
             role="tabpanel"
             aria-labelledby={`${panelId(category.id)}-tab`}
             hidden={activeTab !== category.id}
+            style={{ '--accent': category.accent, '--accent-bg': category.accentBg }}
           >
             {category.features.map((feature, index) => (
               <div className="feature-card" key={index}>
@@ -306,7 +310,7 @@ export default function Features() {
         }
 
         .feature-card:hover {
-          border-color: #e2e8f0;
+          border-color: var(--accent, #e2e8f0);
           box-shadow: 0 8px 30px rgba(1, 127, 227, 0.05);
         }
         
@@ -318,20 +322,26 @@ export default function Features() {
         }
 
         .feature-icon {
-          width: 36px;
-          height: 36px;
-          background-color: rgba(1, 127, 227, 0.08);
-          color: var(--color-primary);
-          border-radius: 8px;
+          flex: none;
+          width: 52px;
+          height: 52px;
+          background-color: var(--accent-bg, rgba(1, 127, 227, 0.1));
+          color: var(--accent, var(--color-primary));
+          border-radius: 14px;
           display: flex;
           align-items: center;
           justify-content: center;
+          transition: transform 0.2s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+          transform: scale(1.08) rotate(-3deg);
         }
 
         .feature-icon svg {
-          width: 20px;
-          height: 20px;
-          stroke-width: 1.5;
+          width: 28px;
+          height: 28px;
+          stroke-width: 1.75;
         }
 
         .feature-title {
