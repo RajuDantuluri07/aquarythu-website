@@ -40,7 +40,7 @@ export default function InteractiveFeedCard() {
       <div className="ic-top">
         <div>
           <p className="ic-pond">Pond 2 · Vannamei</p>
-          <p className="ic-meta">DOC 42 · Last feed {LAST_FEED_KG.toFixed(1)} kg</p>
+          <p className="ic-meta">DOC 85 · Last feed {LAST_FEED_KG.toFixed(1)} kg</p>
         </div>
         <span className="ic-sample">Sample pond · Try it</span>
       </div>

@@ -1,16 +1,17 @@
 import { APP_URL, WHATSAPP_URL } from '@/lib/site';
+import { L } from './LangProvider';
 
 // Closing call-to-action band, shown on the homepage between FAQ and footer.
 export default function CtaBand() {
   return (
     <section className="cta-band" aria-labelledby="cta-title">
       <div className="container cta-inner">
-        <h2 id="cta-title">Start your next crop with clear records</h2>
+        <h2 id="cta-title"><L en="Start your next crop with clear records" te="మీ తదుపరి పంటను స్పష్టమైన రికార్డులతో మొదలుపెట్టండి" /></h2>
         <p className="cta-sub">
-          Free for 1 farm and 2 ponds. Works offline at the pond. Available in 8 Indian languages.
+          <L en="Free for 1 farm and 2 ponds. Works offline at the pond. Available in 8 Indian languages." te="1 ఫార్మ్, 2 చెరువులకు ఉచితం. చెరువు దగ్గర ఇంటర్నెట్ లేకపోయినా పనిచేస్తుంది. 8 భారతీయ భాషల్లో లభ్యం." />
         </p>
         <div className="cta-actions">
-          <a href={`${APP_URL}login`} className="cta-primary">Start free</a>
+          <a href={`${APP_URL}login`} className="cta-primary"><L en="Start free" te="ఉచితంగా ప్రారంభించండి" /></a>
           <a
             href="https://play.google.com/store/apps/details?id=com.aquarythu.app&hl=en_IN"
             className="cta-play"
@@ -21,7 +22,7 @@ export default function CtaBand() {
           </a>
         </div>
         <a href={WHATSAPP_URL} className="cta-wa" target="_blank" rel="noopener noreferrer">
-          Questions? Chat with us on WhatsApp
+          <L en="Questions? Chat with us on WhatsApp" te="ప్రశ్నలున్నాయా? WhatsAppలో మాతో మాట్లాడండి" />
         </a>
       </div>
 

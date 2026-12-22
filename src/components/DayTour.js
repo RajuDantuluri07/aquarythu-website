@@ -1,5 +1,6 @@
 "use client";
 import { useState } from 'react';
+import { useLang } from './LangProvider';
 
 // Interactive "A day on your farm" tour. One pond card per moment; the farmer
 // taps and tries it. ALL pond data is SAMPLE data and labelled as such.
@@ -74,7 +75,7 @@ const SAMPLING = { prevDoc: 78, prevAbw: 19.4, lastDoc: 85, lastAbw: 22.0 };
 const REPORT = { feedKg: 4500, fcr: 1.35 };
 
 export default function DayTour() {
-  const [lang, setLang] = useState('en');
+  const { lang } = useLang();
   const [cur, setCur] = useState(0);
   const [kg, setKg] = useState(30);
   const [round, setRound] = useState(0);
@@ -226,11 +227,6 @@ export default function DayTour() {
   const te = lang === 'te' ? 'te' : undefined;
   return (
     <div className="dt-root">
-      <div className="dt-lang" role="group" aria-label="Language">
-        <button type="button" className={lang === 'en' ? 'on' : ''} onClick={() => setLang('en')} aria-pressed={lang === 'en'}>EN</button>
-        <button type="button" className={lang === 'te' ? 'on' : ''} onClick={() => setLang('te')} aria-pressed={lang === 'te'}>తె</button>
-      </div>
-
       <div className="dt-line" role="tablist" aria-label="A day on your farm">
         {MOMENTS.map((x, i) => (
           <button type="button" role="tab" key={x.title.en} id={`dt-tab-${i}`} aria-selected={cur === i} aria-controls="dt-panel"
@@ -259,11 +255,6 @@ export default function DayTour() {
 
       <style>{`
         .dt-root { font-family: var(--font-main); }
-        .dt-lang { display: flex; justify-content: center; margin-top: 14px; }
-        .dt-lang button { border: 1px solid #D5DEE8; background: #fff; padding: 6px 14px; font-weight: 600; cursor: pointer; font-family: inherit; color: #0B1B33; }
-        .dt-lang button:first-child { border-radius: 8px 0 0 8px; }
-        .dt-lang button:last-child { border-radius: 0 8px 8px 0; }
-        .dt-lang .on { background: #017FE3; color: #fff; border-color: #017FE3; }
         .dt-line { display: grid; grid-template-columns: repeat(5, 1fr); position: relative; margin: 32px 0 28px; }
         .dt-line::before { content: ''; position: absolute; left: 10%; right: 10%; top: 9px; height: 3px; background: #D5E6F7; }
         .dt-step { position: relative; text-align: center; cursor: pointer; background: none; border: 0; font: inherit; color: #52647A; padding: 0 2px; }
@@ -304,7 +295,7 @@ export default function DayTour() {
         .dt-read b { display: block; font-size: 20px; color: #0B1B33; }
         .dt-read small { color: #52647A; font-size: 12px; }
         .dt-read.sel { background: #fff; box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
-        .dt-read:focus-visible, .dt-chip:focus-visible, .dt-btn:focus-visible, .dt-stepper button:focus-visible, .dt-lang button:focus-visible { outline: 3px solid #017FE3; outline-offset: 2px; }
+        .dt-read:focus-visible, .dt-chip:focus-visible, .dt-btn:focus-visible, .dt-stepper button:focus-visible { outline: 3px solid #017FE3; outline-offset: 2px; }
         .dt-adv { margin-top: 14px; padding: 12px 14px; border-radius: 12px; border-left: 4px solid; font-weight: 600; font-size: 14px; line-height: 1.45; color: #0B1B33; }
         .dt-fine { font-size: 12px; color: #52647A; line-height: 1.5; margin: 8px 0 0; }
         .dt-spark { display: block; margin-top: 12px; }

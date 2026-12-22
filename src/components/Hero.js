@@ -1,5 +1,6 @@
 import InteractiveFeedCard from "./InteractiveFeedCard";
 import CountUp from "./CountUp";
+import { L } from "./LangProvider";
 
 const PLATFORM_STATS = {
   farms: 120,
@@ -14,14 +15,13 @@ export default function Hero() {
       <div className="container hero-container">
         <div className="hero-content">
           <h1 className="hero-title">
-            <span className="hero-title-line">Know your feed.</span>
-            <span className="hero-title-line">Know your FCR.</span>
-            <span className="hero-title-line highlight-blue">Know your profit.</span>
+            <span className="hero-title-line"><L en="Know your feed." te="మీ ఫీడ్ తెలుసుకోండి." /></span>
+            <span className="hero-title-line"><L en="Know your FCR." te="మీ FCR తెలుసుకోండి." /></span>
+            <span className="hero-title-line highlight-blue"><L en="Know your profit." te="మీ లాభం తెలుసుకోండి." /></span>
           </h1>
-          <p className="hero-te" lang="te">మీ ఫీడ్, FCR, లాభం — అన్నీ ఒకే యాప్‌లో</p>
           <div className="hero-cta-group">
             <a href="https://app.aquarythu.com/login" className="hero-start-free">
-              Start free
+              <L en="Start free" te="ఉచితంగా ప్రారంభించండి" />
             </a>
             <a
               href="https://play.google.com/store/apps/details?id=com.aquarythu.app&hl=en_IN"
@@ -153,6 +153,9 @@ export default function Hero() {
           margin-bottom: 0px;
           letter-spacing: -1.5px;
         }
+
+        .hero-start-free span[lang="te"] { font-size: 16px; }
+        .hero-title span[lang="te"] { font-size: 0.72em; line-height: 1.35; }
 
         .hero-title-line {
           display: block;
@@ -356,7 +359,8 @@ export default function Hero() {
           .hero-start-free {
             height: 56px;
             width: 100%;
-            max-width: 280px;
+            max-width: 340px;
+            white-space: nowrap;
             align-self: center;
           }
 

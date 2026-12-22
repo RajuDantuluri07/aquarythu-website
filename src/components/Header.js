@@ -1,6 +1,7 @@
 "use client";
 import { useState } from 'react';
 import Link from 'next/link';
+import LangSwitch from './LangSwitch';
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -23,7 +24,7 @@ export default function Header() {
 
         <div className="header-actions">
           <a href="https://app.aquarythu.com/login" className="header-login">Log in</a>
-          <a href="https://app.aquarythu.com/login" className="header-cta">Start free</a>
+          <LangSwitch />
           <button
             type="button"
             className="mobile-menu-btn"
@@ -52,7 +53,6 @@ export default function Header() {
             <Link href="/about" onClick={closeMenu}>About</Link>
             <Link href="/contact" onClick={closeMenu}>Contact</Link>
             <a href="https://app.aquarythu.com/login" onClick={closeMenu}>Log in</a>
-            <a href="https://app.aquarythu.com/login" onClick={closeMenu} className="mobile-cta">Start free</a>
           </div>
         </nav>
       )}
