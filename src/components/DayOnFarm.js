@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { SITE_URL } from '@/lib/site';
 import DayTour from './DayTour';
+import { L } from './LangProvider';
 
 // "A day on your farm" section: server wrapper (heading, HowTo JSON-LD, CTA)
 // around the interactive DayTour. All pond numbers are SAMPLE data, labelled as
@@ -38,15 +39,15 @@ export default function DayOnFarm() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJsonLd) }}
       />
       <div className="container">
-        <h2 id="dy-title">A day on your farm, in AquaRythu</h2>
-        <p className="dy-sub">Tap each moment and try it. All numbers are sample data.</p>
+        <h2 id="dy-title"><L en="A day on your farm, in AquaRythu" te="మీ ఫార్మ్‌లో ఒక రోజు, AquaRythuతో" /></h2>
+        <p className="dy-sub"><L en="Tap each moment and try it. All numbers are sample data." te="ప్రతి సమయాన్ని నొక్కి ప్రయత్నించండి. అన్ని సంఖ్యలు నమూనా డేటా." /></p>
 
         <DayTour />
 
-        <p className="dy-note">Sample pond data. Times are examples; feeding schedules vary by farm.</p>
+        <p className="dy-note"><L en="Sample pond data. Times are examples; feeding schedules vary by farm." te="నమూనా చెరువు డేటా. సమయాలు ఉదాహరణలు; ఫీడింగ్ షెడ్యూళ్లు ఫార్మ్‌ను బట్టి మారతాయి." /></p>
         <div className="dy-cta">
-          <a href={APP_LOGIN} className="dy-btn">Start free</a>
-          <Link href="/how-it-works" className="dy-link">See the full guide</Link>
+          <a href={APP_LOGIN} className="dy-btn"><L en="Start free" te="ఉచితంగా ప్రారంభించండి" /></a>
+          <Link href="/how-it-works" className="dy-link"><L en="See the full guide" te="పూర్తి గైడ్ చూడండి" /></Link>
         </div>
       </div>
 

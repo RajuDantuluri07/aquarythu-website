@@ -1,5 +1,6 @@
 import InteractiveFeedCard from "./InteractiveFeedCard";
 import CountUp from "./CountUp";
+import { L } from "./LangProvider";
 
 const PLATFORM_STATS = {
   farms: 120,
@@ -14,14 +15,19 @@ export default function Hero() {
       <div className="container hero-container">
         <div className="hero-content">
           <h1 className="hero-title">
-            <span className="hero-title-line">Know your feed.</span>
-            <span className="hero-title-line">Know your FCR.</span>
-            <span className="hero-title-line highlight-blue">Know your profit.</span>
+            <span className="hero-title-line"><L en="Know your feed." te="మీ ఫీడ్ తెలుసుకోండి." /></span>
+            <span className="hero-title-line"><L en="Know your FCR." te="మీ FCR తెలుసుకోండి." /></span>
+            <span className="hero-title-line highlight-blue"><L en="Know your profit." te="మీ లాభం తెలుసుకోండి." /></span>
           </h1>
-          <p className="hero-te" lang="te">మీ ఫీడ్, FCR, లాభం — అన్నీ ఒకే యాప్‌లో</p>
+          <p className="hero-subtitle">
+            <L
+              en="Smart feed management, check-tray monitoring, shrimp growth and water quality — all your ponds in one app."
+              te="స్మార్ట్ ఫీడ్ నిర్వహణ, చెక్ ట్రే పర్యవేక్షణ, రొయ్యల పెరుగుదల, నీటి నాణ్యత — మీ అన్ని చెరువులు ఒకే యాప్‌లో."
+            />
+          </p>
           <div className="hero-cta-group">
             <a href="https://app.aquarythu.com/login" className="hero-start-free">
-              Start free
+              <L en="Start free" te="ఉచితంగా ప్రారంభించండి" />
             </a>
             <a
               href="https://play.google.com/store/apps/details?id=com.aquarythu.app&hl=en_IN"
@@ -47,22 +53,22 @@ export default function Hero() {
         <div className="platform-stats">
           <div className="stat-item">
             <span className="stat-number"><CountUp to={PLATFORM_STATS.farms} suffix="+" /></span>
-            <span className="stat-label">FARMS</span>
+            <span className="stat-label"><L en="FARMS" te="ఫార్మ్‌లు" /></span>
           </div>
           <div className="stat-divider"></div>
           <div className="stat-item">
             <span className="stat-number"><CountUp to={PLATFORM_STATS.ponds} suffix="+" /></span>
-            <span className="stat-label">PONDS</span>
+            <span className="stat-label"><L en="PONDS" te="చెరువులు" /></span>
           </div>
           <div className="stat-divider hidden-mobile"></div>
           <div className="stat-item">
             <span className="stat-number"><CountUp to={PLATFORM_STATS.acres} suffix="+" /></span>
-            <span className="stat-label">ACRES</span>
+            <span className="stat-label"><L en="ACRES" te="ఎకరాలు" /></span>
           </div>
           <div className="stat-divider"></div>
           <div className="stat-item">
             <span className="stat-number"><CountUp to={PLATFORM_STATS.languages} /></span>
-            <span className="stat-label">LANGUAGES</span>
+            <span className="stat-label"><L en="LANGUAGES" te="భాషలు" /></span>
           </div>
         </div>
       </div>
@@ -153,6 +159,9 @@ export default function Hero() {
           margin-bottom: 0px;
           letter-spacing: -1.5px;
         }
+
+        .hero-start-free span[lang="te"] { font-size: 16px; }
+        .hero-title span[lang="te"] { font-size: 0.72em; line-height: 1.35; }
 
         .hero-title-line {
           display: block;
@@ -356,7 +365,8 @@ export default function Hero() {
           .hero-start-free {
             height: 56px;
             width: 100%;
-            max-width: 280px;
+            max-width: 340px;
+            white-space: nowrap;
             align-self: center;
           }
 
@@ -432,6 +442,7 @@ export default function Hero() {
           .hero-content { align-items: flex-start; max-width: none; margin-bottom: 0; }
           .hero-title { text-align: left; font-size: clamp(40px, 4.6vw, 60px); }
           .hero-te { text-align: left; }
+          .hero-subtitle { text-align: left; margin-left: 0; margin-right: 0; max-width: 520px; }
           .hero-cta-group { justify-content: flex-start; }
           .hero-visual { padding: 0; margin-top: 0; justify-content: flex-end; }
           .platform-stats { grid-column: 1 / -1; max-width: 1000px; margin-top: 8px; }

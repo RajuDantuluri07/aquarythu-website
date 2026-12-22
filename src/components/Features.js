@@ -1,3 +1,7 @@
+import { L } from './LangProvider';
+
+const TE = {"Smart Feed": ["స్మార్ట్ ఫీడ్", "పంట, బయోమాస్, ట్రే వినియోగ డేటా ఆధారంగా రోజువారీ ఫీడ్‌ను మెరుగుపరచండి."], "Blind Feed Generation": ["బ్లైండ్ ఫీడ్ ప్లాన్", "చెరువు, సీడ్ వివరాల ఆధారంగా కల్చర్ మొదటి రోజులకు (నర్సరీ సీడ్‌కు DOC 1–10, హేచరీ సీడ్‌కు DOC 1–30) సిద్ధమైన ఫీడ్ ప్లాన్ పొందండి."], "Growth & FCR": ["పెరుగుదల & FCR", "పంట పనితీరు తెలుసుకోవడానికి ABW, ADG, FCR, సర్వైవల్‌ను ట్రాక్ చేయండి."], "Water Intelligence": ["నీటి విశ్లేషణ", "నీటి పారామీటర్లను పర్యవేక్షించండి, చెరువు పరిస్థితులపై ఉపయోగకరమైన సూచనలు పొందండి."], "Profitability Tracking": ["లాభదాయకత ట్రాకింగ్", "పంట ఖర్చులు, ఆదాయం, మొత్తం లాభాన్ని ట్రాక్ చేయండి."], "Crop Reports": ["క్రాప్ రిపోర్ట్‌లు", "స్టాకింగ్ నుంచి హార్వెస్ట్ వరకు పంట పనితీరు పూర్తి రికార్డు ఉంచండి."], "Supplement Schedules": ["సప్లిమెంట్ షెడ్యూళ్లు", ""], "Farm Intelligence": ["ఫార్మ్ విశ్లేషణ", ""], "Harvest & Weighing": ["హార్వెస్ట్ & తూకం", ""], "Market Prices": ["మార్కెట్ ధరలు", ""], "Farm Roles & Team Management": ["ఫార్మ్ పాత్రలు & టీమ్ నిర్వహణ", ""], "Inventory Management": ["ఇన్వెంటరీ నిర్వహణ", ""]};
+
 export default function Features() {
   const categories = [
     {
@@ -148,8 +152,8 @@ export default function Features() {
     <section className="features-section" id="features">
       <div className="container">
         <div className="features-header">
-          <h2>Features</h2>
-          <p>Everything you need to plan, manage, and grow a smarter shrimp crop.</p>
+          <h2><L en="Features" te="ఫీచర్లు" /></h2>
+          <p><L en="Everything you need to plan, manage, and grow a smarter shrimp crop." te="మీ రొయ్యల పంటను ప్లాన్ చేయడానికి, నిర్వహించడానికి, మెరుగ్గా పెంచడానికి కావాల్సినవన్నీ." /></p>
         </div>
 
         <div className="features-grid">
@@ -160,17 +164,17 @@ export default function Features() {
               style={{ '--accent': feature.accent, '--accent-bg': feature.accentBg }}
             >
               <div className="feature-icon">{feature.icon}</div>
-              <h3 className="feature-title">{feature.title}</h3>
-              <p className="feature-desc">{feature.desc}</p>
+              <h3 className="feature-title"><L en={feature.title} te={TE[feature.title][0]} /></h3>
+              <p className="feature-desc"><L en={feature.desc} te={TE[feature.title][1]} /></p>
             </div>
           ))}
         </div>
 
         <div className="features-more">
-          <p>Also included:</p>
+          <p><L en="Also included:" te="ఇవి కూడా:" /></p>
           <ul>
             {more.map((f) => (
-              <li key={f.title} title={f.desc}>{f.title}</li>
+              <li key={f.title}><L en={f.title} te={TE[f.title][0]} /></li>
             ))}
           </ul>
         </div>

@@ -1,6 +1,10 @@
 "use client";
 import { useState } from 'react';
 
+import { L } from './LangProvider';
+
+const TE = {"What is AquaRythu?": ["AquaRythu అంటే ఏమిటి?", "AquaRythu భారతదేశంలోని రొయ్యల రైతుల కోసం రూపొందించిన రొయ్యల ఫార్మ్ నిర్వహణ సాఫ్ట్‌వేర్. ఇది కాగితపు లాగ్ బుక్ స్థానంలో ప్రతి చెరువు ఫీడ్, ట్రే చెక్‌లు, నీటి నాణ్యత, శాంప్లింగ్, ఖర్చులు, హార్వెస్ట్‌ల డిజిటల్ రికార్డులను ఉంచుతుంది, ఆ డేటాతో స్మార్ట్ ఫీడ్ సూచనలు ఇస్తుంది."], "Which shrimp species does AquaRythu support?": ["AquaRythu ఏ రొయ్యల జాతికి మద్దతు ఇస్తుంది?", "ప్రస్తుతం AquaRythu పసిఫిక్ వైట్ ష్రింప్ (లిటోపెనేయస్ వనామీ)కి మద్దతు ఇస్తుంది. దీని ఫీడ్ ప్లాన్లు, పెరుగుదల ట్రాకింగ్, FCR లెక్కలు వనామీ సాగు కోసం రూపొందించబడ్డాయి."], "Is AquaRythu free to use?": ["AquaRythu ఉచితంగా వాడవచ్చా?", "అవును, app.aquarythu.comలో ఉచితంగా ప్రారంభించవచ్చు. 1 ఫార్మ్, 2 చెరువులకు రోజువారీ చెరువు రికార్డులు, స్మార్ట్ ఫీడ్ ఉచితం. చెల్లింపు ప్లాన్లలో సప్లిమెంట్లు, క్రాప్ రిపోర్ట్‌లు, లాభ విశ్లేషణ ఉంటాయి: క్రాప్ పాస్ పంటకు ₹99, PRO సంవత్సరానికి ₹299, ఎంటర్‌ప్రైజ్ సంవత్సరానికి ₹999."], "What is the difference between blind feeding and Smart Feed?": ["బ్లైండ్ ఫీడింగ్‌కు, స్మార్ట్ ఫీడ్‌కు తేడా ఏమిటి?", "ట్రే రీడింగ్‌లు నమ్మదగినవి కాకముందు, కల్చర్ మొదటి రోజుల కోసం ఇచ్చే స్థిర ఫీడ్ ప్లాన్ బ్లైండ్ ఫీడింగ్: నర్సరీ సీడ్‌కు DOC 1–10, హేచరీ సీడ్‌కు DOC 1–30. ఆ తర్వాత స్మార్ట్ ఫీడ్ ట్రే పరిశీలనలు, DOC, అంచనా బయోమాస్, ఇటీవలి ఫీడింగ్ చరిత్ర ఆధారంగా ప్రతిరోజూ ఫీడ్‌ను సర్దుబాటు చేస్తుంది."], "How does AquaRythu calculate FCR?": ["AquaRythu FCR ఎలా లెక్కిస్తుంది?", "FCR (ఫీడ్ కన్వర్షన్ రేషియో) అంటే మొత్తం వేసిన ఫీడ్‌ను ఉత్పత్తి అయిన రొయ్యల బయోమాస్‌తో భాగించడం. మీరు నమోదు చేసిన ఫీడ్ రౌండ్లు, శాంప్లింగ్ డేటా (సగటు శరీర బరువు, సర్వైవల్) నుంచి AquaRythu దీన్ని ఆటోమేటిక్‌గా లెక్కిస్తుంది, కాబట్టి పంట సమయంలో, హార్వెస్ట్ సమయంలో ప్రతి చెరువు FCR చూడవచ్చు."], "Does the AquaRythu app work offline?": ["AquaRythu యాప్ ఆఫ్‌లైన్‌లో పనిచేస్తుందా?", "అవును. ఇంటర్నెట్ లేకపోయినా చెరువు దగ్గర ఫీడ్ రౌండ్లు, ట్రే చెక్‌లు, శాంప్లింగ్ నమోదు చేయవచ్చు. రికార్డులు ఫోన్‌లో సేవ్ అవుతాయి, కనెక్షన్ వచ్చాక ఆటోమేటిక్‌గా సింక్ అవుతాయి."], "Which languages does AquaRythu support?": ["AquaRythu ఏ భాషలకు మద్దతు ఇస్తుంది?", "AquaRythu 8 భాషల్లో లభ్యం: ఇంగ్లీష్, తెలుగు, హిందీ, తమిళం, బెంగాలీ, గుజరాతీ, మలయాళం, ఒడియా."], "Can my farm team use AquaRythu?": ["నా ఫార్మ్ టీమ్ AquaRythu వాడవచ్చా?", "అవును. ఫార్మ్ యజమానులు సూపర్‌వైజర్లను, కార్మికులను ఇమెయిల్ ద్వారా ఆహ్వానించవచ్చు, ప్రతి ఒక్కరికి పాత్ర ఆధారిత అనుమతులు ఉంటాయి. కార్మికులను వారికి కేటాయించిన చెరువులకే పరిమితం చేయవచ్చు, ఆర్థిక సమాచారం యజమానికి మాత్రమే కనిపిస్తుంది."], "Can I manage multiple farms and ponds?": ["నేను అనేక ఫార్మ్‌లు, చెరువులు నిర్వహించవచ్చా?", "అవును. అనేక ఫార్మ్‌లను, ప్రతి ఫార్మ్‌లో అనేక చెరువులను చేర్చి, ప్రతి చెరువు పంటను విడిగా ట్రాక్ చేయవచ్చు. చేర్చగలిగే ఫార్మ్‌లు, చెరువుల సంఖ్య మీ ప్లాన్‌పై ఆధారపడి ఉంటుంది."], "Which devices does AquaRythu run on?": ["AquaRythu ఏ పరికరాల్లో పనిచేస్తుంది?", "AquaRythu Google Playలో ఆండ్రాయిడ్ యాప్‌గా, ఫోన్, టాబ్లెట్, కంప్యూటర్ బ్రౌజర్‌లో app.aquarythu.comలో వెబ్ యాప్‌గా లభిస్తుంది."]};
+
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState(null);
 
@@ -75,8 +79,8 @@ export default function FAQ() {
       />
       <div className="container">
         <div className="faq-header">
-          <h2>Frequently Asked Questions</h2>
-          <p>Answers to common questions about AquaRythu shrimp farm management software.</p>
+          <h2><L en="Frequently Asked Questions" te="తరచుగా అడిగే ప్రశ్నలు" /></h2>
+          <p><L en="Answers to common questions about AquaRythu shrimp farm management software." te="AquaRythu రొయ్యల ఫార్మ్ నిర్వహణ సాఫ్ట్‌వేర్ గురించి సాధారణ ప్రశ్నలకు సమాధానాలు." /></p>
         </div>
 
         <div className="faq-list">
@@ -93,7 +97,7 @@ export default function FAQ() {
                   aria-controls={`faq-answer-${index}`}
                   onClick={() => toggleFAQ(index)}
                 >
-                  {faq.question}
+                  <span><L en={faq.question} te={TE[faq.question][0]} /></span>
                   <span className="faq-icon" aria-hidden="true">{openIndex === index ? '−' : '+'}</span>
                 </button>
               </h3>
@@ -103,7 +107,7 @@ export default function FAQ() {
                 style={{ maxHeight: openIndex === index ? '600px' : '0' }}
               >
                 <div className="faq-answer">
-                  {faq.answer}
+                  <L en={faq.answer} te={TE[faq.question][1]} />
                 </div>
               </div>
             </div>
