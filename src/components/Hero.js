@@ -53,22 +53,22 @@ export default function Hero() {
         <div className="platform-stats">
           <div className="stat-item">
             <span className="stat-number"><CountUp to={PLATFORM_STATS.farms} suffix="+" /></span>
-            <span className="stat-label">FARMS</span>
+            <span className="stat-label"><L en="FARMS" te="ఫార్మ్‌లు" /></span>
           </div>
           <div className="stat-divider"></div>
           <div className="stat-item">
             <span className="stat-number"><CountUp to={PLATFORM_STATS.ponds} suffix="+" /></span>
-            <span className="stat-label">PONDS</span>
+            <span className="stat-label"><L en="PONDS" te="చెరువులు" /></span>
           </div>
           <div className="stat-divider hidden-mobile"></div>
           <div className="stat-item">
             <span className="stat-number"><CountUp to={PLATFORM_STATS.acres} suffix="+" /></span>
-            <span className="stat-label">ACRES</span>
+            <span className="stat-label"><L en="ACRES" te="ఎకరాలు" /></span>
           </div>
           <div className="stat-divider"></div>
           <div className="stat-item">
             <span className="stat-number"><CountUp to={PLATFORM_STATS.languages} /></span>
-            <span className="stat-label">LANGUAGES</span>
+            <span className="stat-label"><L en="LANGUAGES" te="భాషలు" /></span>
           </div>
         </div>
       </div>

@@ -3,7 +3,8 @@ import { useLang } from './LangProvider';
 
 // Compact EN | తె switch for the header.
 export default function LangSwitch() {
-  const { lang, setLang } = useLang();
+  const { lang, setLang, canSwitch } = useLang();
+  if (!canSwitch) return null;
   return (
     <div className="lang-switch" role="group" aria-label="Language">
       <button type="button" className={lang === 'en' ? 'on' : ''} aria-pressed={lang === 'en'} onClick={() => setLang('en')}>EN</button>

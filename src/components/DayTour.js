@@ -1,6 +1,6 @@
 "use client";
 import { useState } from 'react';
-import { useLang } from './LangProvider';
+import { useLang, useT } from './LangProvider';
 
 // Interactive "A day on your farm" tour. One pond card per moment; the farmer
 // taps and tries it. ALL pond data is SAMPLE data and labelled as such.
@@ -11,8 +11,8 @@ const MOMENTS = [
   {
     time: { en: '6:00 AM', te: 'ఉ. 6:00' }, title: { en: 'Feed round', te: 'ఫీడ్ రౌండ్' },
     lead: { en: 'Log a feed round in a few taps', te: 'కొన్ని ట్యాప్‌లతో ఫీడ్ నమోదు' },
-    text: { en: 'Set the kilos and tap Log feed. It saves on your phone, even without internet.', te: 'కిలోలు సెట్ చేసి Log feed నొక్కండి. ఇంటర్నెట్ లేకపోయినా ఫోన్‌లో సేవ్ అవుతుంది.' },
-    hint: { en: 'Try it: change the kg and tap Log feed', te: 'ప్రయత్నించండి: కిలోలు మార్చి Log feed నొక్కండి' },
+    text: { en: 'Set the kilos and tap Log feed. It saves on your phone, even without internet.', te: 'కేజీ సెట్ చేసి ‘ఫీడ్ నమోదు’ నొక్కండి. ఇంటర్నెట్ లేకపోయినా ఫోన్‌లో సేవ్ అవుతుంది.' },
+    hint: { en: 'Try it: change the kg and tap Log feed', te: 'ప్రయత్నించండి: కేజీ మార్చి ‘ఫీడ్ నమోదు’ నొక్కండి' },
   },
   {
     time: { en: '9:00 AM', te: 'ఉ. 9:00' }, title: { en: 'Check trays', te: 'చెక్ ట్రేలు' },
@@ -41,13 +41,14 @@ const MOMENTS = [
 ];
 
 const ROUNDS = ['6 AM', '10 AM', '2 PM', '6 PM'];
+const ROUNDS_TE = ['ఉ. 6', 'ఉ. 10', 'మ. 2', 'సా. 6'];
 const PLANNED_KG = 120;
 
 const TRAY = [
-  { label: 'Empty', leftover: 0, factor: 1.05, color: '#1F9D55' },
-  { label: 'Few pellets', leftover: 15, factor: 1.0, color: '#017FE3' },
-  { label: 'Half tray', leftover: 40, factor: 0.85, color: '#F28C28' },
-  { label: 'Full tray', leftover: 70, factor: 0.7, color: '#E5484D' },
+  { label: 'Empty', labelTe: 'ఖాళీ', leftover: 0, factor: 1.05, color: '#1F9D55' },
+  { label: 'Few pellets', labelTe: 'కొన్ని గుళికలు', leftover: 15, factor: 1.0, color: '#017FE3' },
+  { label: 'Half tray', labelTe: 'సగం ట్రే', leftover: 40, factor: 0.85, color: '#F28C28' },
+  { label: 'Full tray', labelTe: 'నిండు ట్రే', leftover: 70, factor: 0.7, color: '#E5484D' },
 ];
 const trayBucket = (t) => {
   const a = t.reduce((s, v) => s + v, 0) / t.length;
@@ -56,14 +57,18 @@ const trayBucket = (t) => {
 
 // Ranges copied from the app's water scoring (ideal -> OK, ok band -> Watch, else Act).
 const WATER = [
-  { key: 'do', name: 'DO', unit: 'mg/L', start: 5.8, step: 0.2, ideal: [5, 14], ok: [4, 18], dec: 1,
-    advice: { ok: 'Oxygen is good. Keep aerators on as planned.', watch: 'Oxygen is low. Check the aerators before night.', act: 'Oxygen is too low. Run aerators now.' } },
-  { key: 'ph', name: 'pH', unit: '', start: 8.1, step: 0.1, ideal: [7.8, 8.4], ok: [7.3, 8.8], dec: 1,
-    advice: { ok: 'pH is in the ideal range.', watch: 'pH is drifting. Test again in the evening.', act: 'pH is out of range. Check the pond before feeding.' } },
-  { key: 'sal', name: 'Salinity', unit: 'ppt', start: 18, step: 1, ideal: [10, 30], ok: [5, 35], dec: 0,
-    advice: { ok: 'Salinity is in the ideal range.', watch: 'Salinity is outside the ideal range. Keep watching it.', act: 'Salinity is far from the safe range.' } },
-  { key: 'temp', name: 'Temp', unit: '°C', start: 30, step: 1, ideal: [28, 31], ok: [26, 33], dec: 0,
-    advice: { ok: 'Temperature is good.', watch: 'Temperature is off the best range.', act: 'Temperature is stressful for shrimp.' } },
+  { key: 'do', name: 'DO', nameTe: 'DO', unit: 'mg/L', start: 5.8, step: 0.2, ideal: [5, 14], ok: [4, 18], dec: 1,
+    advice: { ok: 'Oxygen is good. Keep aerators on as planned.', watch: 'Oxygen is low. Check the aerators before night.', act: 'Oxygen is too low. Run aerators now.' },
+    adviceTe: { ok: 'ఆక్సిజన్ బాగుంది. ప్లాన్ ప్రకారం ఏరేటర్లు నడపండి.', watch: 'ఆక్సిజన్ తక్కువగా ఉంది. రాత్రికి ముందు ఏరేటర్లు చూడండి.', act: 'ఆక్సిజన్ చాలా తక్కువ. ఇప్పుడే ఏరేటర్లు నడపండి.' } },
+  { key: 'ph', name: 'pH', nameTe: 'pH', unit: '', start: 8.1, step: 0.1, ideal: [7.8, 8.4], ok: [7.3, 8.8], dec: 1,
+    advice: { ok: 'pH is in the ideal range.', watch: 'pH is drifting. Test again in the evening.', act: 'pH is out of range. Check the pond before feeding.' },
+    adviceTe: { ok: 'pH ఉత్తమ పరిధిలో ఉంది.', watch: 'pH మారుతోంది. సాయంత్రం మళ్లీ పరీక్షించండి.', act: 'pH పరిధి దాటింది. ఫీడ్ వేసే ముందు చెరువును చూడండి.' } },
+  { key: 'sal', name: 'Salinity', nameTe: 'లవణీయత', unit: 'ppt', start: 18, step: 1, ideal: [10, 30], ok: [5, 35], dec: 0,
+    advice: { ok: 'Salinity is in the ideal range.', watch: 'Salinity is outside the ideal range. Keep watching it.', act: 'Salinity is far from the safe range.' },
+    adviceTe: { ok: 'లవణీయత ఉత్తమ పరిధిలో ఉంది.', watch: 'లవణీయత ఉత్తమ పరిధి బయట ఉంది. గమనిస్తూ ఉండండి.', act: 'లవణీయత సురక్షిత పరిధికి చాలా దూరంగా ఉంది.' } },
+  { key: 'temp', name: 'Temp', nameTe: 'ఉష్ణోగ్రత', unit: '°C', start: 30, step: 1, ideal: [28, 31], ok: [26, 33], dec: 0,
+    advice: { ok: 'Temperature is good.', watch: 'Temperature is off the best range.', act: 'Temperature is stressful for shrimp.' },
+    adviceTe: { ok: 'ఉష్ణోగ్రత బాగుంది.', watch: 'ఉష్ణోగ్రత ఉత్తమ పరిధి బయట ఉంది.', act: 'ఈ ఉష్ణోగ్రత రొయ్యలకు ఒత్తిడి కలిగిస్తుంది.' } },
 ];
 const waterStatus = (w, v) =>
   v >= w.ideal[0] && v <= w.ideal[1] ? 'ok' : v >= w.ok[0] && v <= w.ok[1] ? 'watch' : 'act';
@@ -76,6 +81,7 @@ const REPORT = { feedKg: 4500, fcr: 1.35 };
 
 export default function DayTour() {
   const { lang } = useLang();
+  const t = useT();
   const [cur, setCur] = useState(0);
   const [kg, setKg] = useState(30);
   const [round, setRound] = useState(0);
@@ -96,8 +102,8 @@ export default function DayTour() {
 
   const head = (
     <div className="dt-top">
-      <div><b>Pond 2 · Vannamei</b><small>DOC 85 · Crop 3</small></div>
-      <span className="dt-samp">Sample pond</span>
+      <div><b>{t('Pond 2 · Vannamei', 'చెరువు 2 · వనామీ')}</b><small>{t('DOC 85 · Crop 3', 'DOC 85 · పంట 3')}</small></div>
+      <span className="dt-samp">{t('Sample pond', 'నమూనా చెరువు')}</span>
     </div>
   );
 
@@ -106,25 +112,25 @@ export default function DayTour() {
     card = (
       <>
         {head}
-        <p className="dt-lbl">Feed round</p>
+        <p className="dt-lbl">{t('Feed round', 'ఫీడ్ రౌండ్')}</p>
         <div className="dt-chips">
           {ROUNDS.map((r, i) => {
             const done = logged.some((x) => x.r === i);
             return (
               <button type="button" key={r} className={`dt-chip${round === i ? ' on' : ''}${done ? ' done' : ''}`}
-                onClick={() => { setRound(i); setSaved(false); }}>{r}{done ? ' ✓' : ''}</button>
+                onClick={() => { setRound(i); setSaved(false); }}>{t(r, ROUNDS_TE[i])}{done ? ' ✓' : ''}</button>
             );
           })}
         </div>
-        <p className="dt-lbl">How much did you feed?</p>
+        <p className="dt-lbl">{t('How much did you feed?', 'ఎంత ఫీడ్ వేశారు?')}</p>
         <div className="dt-stepper">
-          <button type="button" aria-label="Less feed" onClick={() => { setKg((v) => Math.max(0, +(v - 0.5).toFixed(1))); setSaved(false); }}>−</button>
-          <output>{kg.toFixed(1)} kg</output>
-          <button type="button" aria-label="More feed" onClick={() => { setKg((v) => +(v + 0.5).toFixed(1)); setSaved(false); }}>+</button>
+          <button type="button" aria-label={t('Less feed', 'ఫీడ్ తగ్గించు')} onClick={() => { setKg((v) => Math.max(0, +(v - 0.5).toFixed(1))); setSaved(false); }}>−</button>
+          <output>{kg.toFixed(1)} {t('kg', 'కేజీ')}</output>
+          <button type="button" aria-label={t('More feed', 'ఫీడ్ పెంచు')} onClick={() => { setKg((v) => +(v + 0.5).toFixed(1)); setSaved(false); }}>+</button>
         </div>
-        <button type="button" className={`dt-btn${saved ? ' saved' : ''}`} onClick={logFeed}>{saved ? 'Saved ✓' : 'Log feed'}</button>
-        <p className="dt-note" role="status">{saved ? 'Saved on your phone · will sync when online' : ''}</p>
-        <div className="dt-sum"><span>Today so far</span><b>{totalToday.toFixed(1)} kg of {PLANNED_KG.toFixed(1)} kg planned</b></div>
+        <button type="button" className={`dt-btn${saved ? ' saved' : ''}`} onClick={logFeed}>{saved ? t('Saved ✓', 'సేవ్ అయింది ✓') : t('Log feed', 'ఫీడ్ నమోదు')}</button>
+        <p className="dt-note" role="status">{saved ? t('Saved on your phone · will sync when online', 'ఫోన్‌లో సేవ్ అయింది · ఆన్‌లైన్ వచ్చాక సింక్ అవుతుంది') : ''}</p>
+        <div className="dt-sum"><span>{t('Today so far', 'ఈరోజు ఇప్పటివరకు')}</span><b>{t(`${totalToday.toFixed(1)} kg of ${PLANNED_KG.toFixed(1)} kg planned`, `${totalToday.toFixed(1)} కేజీ / ${PLANNED_KG.toFixed(1)} కేజీ ప్లాన్`)}</b></div>
       </>
     );
   } else if (cur === 1) {
@@ -133,22 +139,22 @@ export default function DayTour() {
     card = (
       <>
         {head}
-        <p className="dt-lbl">Tap a tray to change it</p>
+        <p className="dt-lbl">{t('Tap a tray to change it', 'మార్చడానికి ట్రేను నొక్కండి')}</p>
         <div className="dt-grid4">
           {trays.map((v, i) => (
             <button type="button" key={i} className="dt-read" style={{ borderColor: TRAY[v].color }}
-              aria-label={`Tray ${i + 1}: ${TRAY[v].label}. Tap to change.`}
+              aria-label={t(`Tray ${i + 1}: ${TRAY[v].label}. Tap to change.`, `ట్రే ${i + 1}: ${TRAY[v].labelTe}. మార్చడానికి నొక్కండి.`)}
               onClick={() => setTrays((p) => p.map((x, j) => (j === i ? (x + 1) % 4 : x)))}>
-              <b style={{ color: TRAY[v].color }}>{TRAY[v].leftover}%</b><small>{TRAY[v].label}</small>
+              <b style={{ color: TRAY[v].color }}>{TRAY[v].leftover}%</b><small>{t(TRAY[v].label, TRAY[v].labelTe)}</small>
             </button>
           ))}
         </div>
-        <p className="dt-fine">Percent = feed left in the tray</p>
+        <p className="dt-fine">{t('Percent = feed left in the tray', 'శాతం = ట్రేలో మిగిలిన ఫీడ్')}</p>
         <div className="dt-adv" style={{ background: `${r.color}1A`, borderColor: r.color }} role="status">
-          {r.label} overall. {pct > 0 ? `Feed up ${pct}%` : pct === 0 ? 'Feed kept the same' : `Feed down ${-pct}%`}.
+          {t(`${r.label} overall. ${pct > 0 ? `Feed up ${pct}%` : pct === 0 ? 'Feed kept the same' : `Feed down ${-pct}%`}.`, `మొత్తం మీద: ${r.labelTe}. ${pct > 0 ? `ఫీడ్ ${pct}% పెంచండి` : pct === 0 ? 'ఫీడ్ అదే' : `ఫీడ్ ${-pct}% తగ్గించండి`}.`)}
         </div>
-        <div className="dt-sum"><span>Next feed · 30.0 kg × {r.factor.toFixed(2)}</span>
-          <b style={{ color: r.color, fontSize: 28 }}>{(30 * r.factor).toFixed(1)} kg</b></div>
+        <div className="dt-sum"><span>{t('Next feed', 'తదుపరి ఫీడ్')} · 30.0 {t('kg', 'కేజీ')} × {r.factor.toFixed(2)}</span>
+          <b style={{ color: r.color, fontSize: 28 }}>{(30 * r.factor).toFixed(1)} {t('kg', 'కేజీ')}</b></div>
       </>
     );
   } else if (cur === 2) {
@@ -159,27 +165,27 @@ export default function DayTour() {
     card = (
       <>
         {head}
-        <p className="dt-lbl">Today&apos;s water test · tap a reading</p>
+        <p className="dt-lbl">{t('Today\'s water test · tap a reading', 'ఈరోజు నీటి పరీక్ష · రీడింగ్ నొక్కండి')}</p>
         <div className="dt-grid4">
           {WATER.map((x, i) => {
             const s = waterStatus(x, water[i]);
             return (
               <button type="button" key={x.key} className={`dt-read${i === sel ? ' sel' : ''}`} style={{ borderColor: STATUS_COLOR[s] }}
                 onClick={() => setSel(i)}>
-                <b>{water[i].toFixed(x.dec)}</b><small>{x.name} {x.unit}</small>
+                <b>{water[i].toFixed(x.dec)}</b><small>{t(x.name, x.nameTe)} {x.unit}</small>
               </button>
             );
           })}
         </div>
         <div className="dt-stepper small">
-          <button type="button" aria-label={`Decrease ${w.name}`} onClick={() => bump(-1)}>−</button>
-          <output>{w.name} {v.toFixed(w.dec)}</output>
-          <button type="button" aria-label={`Increase ${w.name}`} onClick={() => bump(1)}>+</button>
+          <button type="button" aria-label={t(`Decrease ${w.name}`, `${w.nameTe} తగ్గించు`)} onClick={() => bump(-1)}>−</button>
+          <output>{t(w.name, w.nameTe)} {v.toFixed(w.dec)}</output>
+          <button type="button" aria-label={t(`Increase ${w.name}`, `${w.nameTe} పెంచు`)} onClick={() => bump(1)}>+</button>
         </div>
-        <div className="dt-adv" style={{ background: `${STATUS_COLOR[st]}1A`, borderColor: STATUS_COLOR[st] }} role="status">{w.advice[st]}</div>
+        <div className="dt-adv" style={{ background: `${STATUS_COLOR[st]}1A`, borderColor: STATUS_COLOR[st] }} role="status">{t(w.advice[st], w.adviceTe[st])}</div>
         <svg className="dt-spark" viewBox="0 0 300 60" width="100%" height="60" aria-hidden="true">
           <polyline fill="none" stroke="#017FE3" strokeWidth="3" points="0,34 50,30 100,38 150,26 200,32 250,24 300,28" />
-          <text x="0" y="58" fontSize="10" fill="#52647A">last 7 days (sample)</text>
+          <text x="0" y="58" fontSize="10" fill="#52647A">{t('last 7 days (sample)', 'గత 7 రోజులు (నమూనా)')}</text>
         </svg>
       </>
     );
@@ -191,18 +197,18 @@ export default function DayTour() {
       <>
         {head}
         <table className="dt-table"><tbody>
-          <tr><td>Previous sampling · DOC {SAMPLING.prevDoc}</td><td>{SAMPLING.prevAbw.toFixed(1)} g</td></tr>
-          <tr><td>Latest sampling · DOC {SAMPLING.lastDoc}</td><td>{SAMPLING.lastAbw.toFixed(1)} g</td></tr>
-          <tr><td>Growth per day (calculated)</td><td style={{ color: '#0A7F4F' }}>{adg.toFixed(2)} g/day</td></tr>
+          <tr><td>{t('Previous sampling', 'మునుపటి శాంప్లింగ్')} · DOC {SAMPLING.prevDoc}</td><td>{SAMPLING.prevAbw.toFixed(1)} {t('g', 'గ్రా')}</td></tr>
+          <tr><td>{t('Latest sampling', 'తాజా శాంప్లింగ్')} · DOC {SAMPLING.lastDoc}</td><td>{SAMPLING.lastAbw.toFixed(1)} {t('g', 'గ్రా')}</td></tr>
+          <tr><td>{t('Growth per day (calculated)', 'రోజువారీ పెరుగుదల (లెక్కించినది)')}</td><td style={{ color: '#0A7F4F' }}>{adg.toFixed(2)} {t('g/day', 'గ్రా/రోజు')}</td></tr>
         </tbody></table>
-        <p className="dt-lbl">Projected weight in…</p>
+        <p className="dt-lbl">{t('Projected weight in…', 'అంచనా బరువు…')}</p>
         <div className="dt-chips">
           {[7, 14, 21].map((d) => (
-            <button type="button" key={d} className={`dt-chip${fut === d ? ' on' : ''}`} onClick={() => setFut(d)}>+{d} days</button>
+            <button type="button" key={d} className={`dt-chip${fut === d ? ' on' : ''}`} onClick={() => setFut(d)}>+{d} {t('days', 'రోజులు')}</button>
           ))}
         </div>
-        <p className="dt-big" role="status">{proj.toFixed(1)} g<span className="dt-est">ESTIMATE</span></p>
-        <p className="dt-fine">At DOC {SAMPLING.lastDoc + fut}. Estimate only: it assumes growth continues at the same rate as the last sampling. Real growth often slows as shrimp get bigger, so sample again to confirm.</p>
+        <p className="dt-big" role="status">{proj.toFixed(1)} {t('g', 'గ్రా')}<span className="dt-est">{t('ESTIMATE', 'అంచనా')}</span></p>
+        <p className="dt-fine">{t(`At DOC ${SAMPLING.lastDoc + fut}. Estimate only: it assumes growth continues at the same rate as the last sampling. Real growth often slows as shrimp get bigger, so sample again to confirm.`, `DOC ${SAMPLING.lastDoc + fut} వద్ద. ఇది అంచనా మాత్రమే: గత శాంప్లింగ్‌లో ఉన్న వేగంతోనే పెరుగుదల కొనసాగుతుందని ఊహిస్తుంది. రొయ్యలు పెద్దవయ్యే కొద్దీ పెరుగుదల తరచూ తగ్గుతుంది, కాబట్టి నిర్ధారించడానికి మళ్లీ శాంప్లింగ్ చేయండి.`)}</p>
       </>
     );
   } else {
@@ -210,16 +216,16 @@ export default function DayTour() {
     card = (
       <>
         {head}
-        <p className="dt-lbl">Pond 2 · Crop performance</p>
+        <p className="dt-lbl">{t('Pond 2 · Crop performance', 'చెరువు 2 · పంట పనితీరు')}</p>
         <div className="dt-stat2">
-          <div><small>Total feed used</small><b>{REPORT.feedKg.toLocaleString('en-IN')} kg</b></div>
-          <div><small>Live FCR</small><b>{REPORT.fcr.toFixed(2)}</b></div>
+          <div><small>{t('Total feed used', 'మొత్తం వాడిన ఫీడ్')}</small><b>{REPORT.feedKg.toLocaleString('en-IN')} {t('kg', 'కేజీ')}</b></div>
+          <div><small>{t('Live FCR', 'ప్రస్తుత FCR')}</small><b>{REPORT.fcr.toFixed(2)}</b></div>
         </div>
-        <p className="dt-lbl">Estimated harvest projection</p>
-        <p className="dt-big">{bio.toLocaleString('en-IN')} kg<span className="dt-est">ESTIMATE</span></p>
-        <p className="dt-fine">Illustrative biomass gain: {REPORT.feedKg.toLocaleString('en-IN')} kg feed ÷ {REPORT.fcr.toFixed(2)} FCR. This is not automatically the total harvest weight.</p>
-        <p className="dt-lbl">Crop history · FCR (sample)</p>
-        <div className="dt-hist"><div>Crop 1<b>1.52</b></div><div>Crop 2<b>1.41</b></div><div className="now">This crop<b>1.35</b></div></div>
+        <p className="dt-lbl">{t('Estimated harvest projection', 'అంచనా పంట దిగుబడి')}</p>
+        <p className="dt-big">{bio.toLocaleString('en-IN')} {t('kg', 'కేజీ')}<span className="dt-est">{t('ESTIMATE', 'అంచనా')}</span></p>
+        <p className="dt-fine">{t(`Illustrative biomass gain: ${REPORT.feedKg.toLocaleString('en-IN')} kg feed ÷ ${REPORT.fcr.toFixed(2)} FCR. This is not automatically the total harvest weight.`, `ఉదాహరణ బయోమాస్ పెరుగుదల: ${REPORT.feedKg.toLocaleString('en-IN')} కేజీ ఫీడ్ ÷ ${REPORT.fcr.toFixed(2)} FCR. ఇది ఆటోమేటిక్‌గా మొత్తం పంట బరువు కాదు.`)}</p>
+        <p className="dt-lbl">{t('Crop history · FCR (sample)', 'పంట చరిత్ర · FCR (నమూనా)')}</p>
+        <div className="dt-hist"><div>{t('Crop 1', 'పంట 1')}<b>1.52</b></div><div>{t('Crop 2', 'పంట 2')}<b>1.41</b></div><div className="now">{t('This crop', 'ఈ పంట')}<b>1.35</b></div></div>
       </>
     );
   }
@@ -243,7 +249,7 @@ export default function DayTour() {
           {/* Every moment's text stays in the HTML (hidden when inactive) so crawlers and answer engines can read it. */}
           {MOMENTS.map((x, i) => (
             <div key={x.title.en} hidden={cur !== i}>
-              <h3>{x.title.en}{lang === 'te' && <span lang="te"> · {x.title.te}</span>}</h3>
+              <h3 lang={te}>{x.title[lang]}</h3>
               <p className="lead" lang={te}>{x.lead[lang]}</p>
               <p lang={te}>{x.text[lang]}</p>
               <span className="dt-hint" lang={te}>👆 {x.hint[lang]}</span>

@@ -1,5 +1,6 @@
 "use client";
 import { useState } from 'react';
+import { useT } from './LangProvider';
 
 // Interactive hero demo. The rule mirrors the app's real tray rule
 // (TrayAdjustmentRule): score each tray (empty 0, few pellets 1, half 2, full 3),
@@ -10,10 +11,10 @@ import { useState } from 'react';
 const LAST_FEED_KG = 30;
 
 const STATES = [
-  { key: 'empty', label: 'Empty', leftover: 0, factor: 1.05, color: '#1F9D55', text: 'Trays empty. Feed increased 5%.', textTe: 'ట్రేలు ఖాళీ. ఫీడ్ 5% పెంచండి.' },
-  { key: 'few', label: 'Few pellets', leftover: 15, factor: 1.0, color: '#017FE3', text: 'Few pellets left. Feed maintained.', textTe: 'కొద్ది గుళికలు మిగిలాయి. ఫీడ్ అదే.' },
-  { key: 'half', label: 'Half tray', leftover: 40, factor: 0.85, color: '#F28C28', text: 'Half tray left. Feed reduced 15%.', textTe: 'సగం ట్రే మిగిలింది. ఫీడ్ 15% తగ్గించండి.' },
-  { key: 'full', label: 'Full tray', leftover: 70, factor: 0.7, color: '#E5484D', text: 'Full tray left. Feed reduced 30%.', textTe: 'ట్రే నిండుగా మిగిలింది. ఫీడ్ 30% తగ్గించండి.' },
+  { key: 'empty', label: 'Empty', labelTe: 'ఖాళీ', leftover: 0, factor: 1.05, color: '#1F9D55', text: 'Trays empty. Feed increased 5%.', textTe: 'ట్రేలు ఖాళీ. ఫీడ్ 5% పెంచండి.' },
+  { key: 'few', label: 'Few pellets', labelTe: 'కొన్ని గుళికలు', leftover: 15, factor: 1.0, color: '#017FE3', text: 'Few pellets left. Feed maintained.', textTe: 'కొద్ది గుళికలు మిగిలాయి. ఫీడ్ అదే.' },
+  { key: 'half', label: 'Half tray', labelTe: 'సగం ట్రే', leftover: 40, factor: 0.85, color: '#F28C28', text: 'Half tray left. Feed reduced 15%.', textTe: 'సగం ట్రే మిగిలింది. ఫీడ్ 15% తగ్గించండి.' },
+  { key: 'full', label: 'Full tray', labelTe: 'నిండు ట్రే', leftover: 70, factor: 0.7, color: '#E5484D', text: 'Full tray left. Feed reduced 30%.', textTe: 'ట్రే నిండుగా మిగిలింది. ఫీడ్ 30% తగ్గించండి.' },
 ];
 
 function bucket(trays) {
@@ -25,6 +26,7 @@ function bucket(trays) {
 }
 
 export default function InteractiveFeedCard() {
+  const t = useT();
   // Sample start: three half trays and one with few pellets -> average 1.75 -> half tray.
   const [trays, setTrays] = useState([2, 1, 2, 2]);
   const result = STATES[bucket(trays)];
@@ -39,13 +41,13 @@ export default function InteractiveFeedCard() {
     <div className="ic-card">
       <div className="ic-top">
         <div>
-          <p className="ic-pond">Pond 2 · Vannamei</p>
-          <p className="ic-meta">DOC 85 · Last feed {LAST_FEED_KG.toFixed(1)} kg</p>
+          <p className="ic-pond">{t('Pond 2 · Vannamei', 'చెరువు 2 · వనామీ')}</p>
+          <p className="ic-meta">{t(`DOC 85 · Last feed ${LAST_FEED_KG.toFixed(1)} kg`, `DOC 85 · చివరి ఫీడ్ ${LAST_FEED_KG.toFixed(1)} కేజీ`)}</p>
         </div>
-        <span className="ic-sample">Sample pond · Try it</span>
+        <span className="ic-sample">{t('Sample pond · Try it', 'నమూనా చెరువు · ప్రయత్నించండి')}</span>
       </div>
 
-      <p className="ic-label">Check trays. Tap a tray to change it.</p>
+      <p className="ic-label">{t('Check trays. Tap a tray to change it.', 'చెక్ ట్రేలు. మార్చడానికి ట్రేను నొక్కండి.')}</p>
       <div className="ic-trays">
         {trays.map((v, i) => {
           const s = STATES[v];
@@ -55,7 +57,7 @@ export default function InteractiveFeedCard() {
               key={i}
               className="ic-tray"
               onClick={() => cycle(i)}
-              aria-label={`Tray ${i + 1}: ${s.label}. Tap to change.`}
+              aria-label={t(`Tray ${i + 1}: ${s.label}. Tap to change.`, `ట్రే ${i + 1}: ${s.labelTe}. మార్చడానికి నొక్కండి.`)}
             >
               <span
                 className="ic-ring"
@@ -63,29 +65,28 @@ export default function InteractiveFeedCard() {
               >
                 <b>{s.leftover}%</b>
               </span>
-              <small style={{ color: s.color }}>{s.label}</small>
+              <small style={{ color: s.color }}>{t(s.label, s.labelTe)}</small>
             </button>
           );
         })}
       </div>
-      <p className="ic-legend">Ring = feed left in the tray</p>
+      <p className="ic-legend">{t('Percent = feed left in the tray', 'శాతం = ట్రేలో మిగిలిన ఫీడ్')}</p>
 
       <div className="ic-advice" style={{ '--c': result.color }} aria-live="polite">
         <span className="ic-dot" aria-hidden="true" />
         <div>
-          <p>{result.text}</p>
-          <p className="ic-te" lang="te">{result.textTe}</p>
+          <p lang={t('en', 'te')}>{t(result.text, result.textTe)}</p>
         </div>
       </div>
 
       <div className="ic-feed">
         <div>
-          <p className="ic-label">Next feed</p>
+          <p className="ic-label">{t('Next feed', 'తదుపరి ఫీడ్')}</p>
           <p className="ic-calc">
-            {LAST_FEED_KG.toFixed(1)} kg × {result.factor.toFixed(2)} ({pctText})
+            {LAST_FEED_KG.toFixed(1)} {t('kg', 'కేజీ')} × {result.factor.toFixed(2)} ({pctText})
           </p>
         </div>
-        <p className="ic-number" key={nextFeed} style={{ color: result.color }}>{nextFeed} kg</p>
+        <p className="ic-number" key={nextFeed} style={{ color: result.color }}>{nextFeed} {t('kg', 'కేజీ')}</p>
       </div>
 
       <style>{`

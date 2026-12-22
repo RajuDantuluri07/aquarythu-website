@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import LangSwitch from './LangSwitch';
+import { L } from './LangProvider';
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -15,15 +16,15 @@ export default function Header() {
         </Link>
 
         <nav className="header-nav" aria-label="Main navigation">
-          <Link href="/how-it-works">How It Works</Link>
-          <Link href="/#features">Features</Link>
-          <Link href="/pricing">Pricing</Link>
-          <Link href="/about">About</Link>
-          <Link href="/contact">Contact</Link>
+          <Link href="/how-it-works"><L en="How It Works" te="ఎలా పనిచేస్తుంది" /></Link>
+          <Link href="/#features"><L en="Features" te="ఫీచర్లు" /></Link>
+          <Link href="/pricing"><L en="Pricing" te="ధరలు" /></Link>
+          <Link href="/about"><L en="About" te="మా గురించి" /></Link>
+          <Link href="/contact"><L en="Contact" te="సంప్రదించండి" /></Link>
         </nav>
 
         <div className="header-actions">
-          <a href="https://app.aquarythu.com/login" className="header-login">Log in</a>
+          <a href="https://app.aquarythu.com/login" className="header-login"><L en="Log in" te="లాగిన్" /></a>
           <LangSwitch />
           <button
             type="button"
@@ -47,12 +48,12 @@ export default function Header() {
       {menuOpen && (
         <nav id="mobile-nav" className="mobile-nav" aria-label="Mobile navigation">
           <div className="container mobile-nav-inner">
-            <Link href="/how-it-works" onClick={closeMenu}>How It Works</Link>
-            <Link href="/#features" onClick={closeMenu}>Features</Link>
-            <Link href="/pricing" onClick={closeMenu}>Pricing</Link>
-            <Link href="/about" onClick={closeMenu}>About</Link>
-            <Link href="/contact" onClick={closeMenu}>Contact</Link>
-            <a href="https://app.aquarythu.com/login" onClick={closeMenu}>Log in</a>
+            <Link href="/how-it-works" onClick={closeMenu}><L en="How It Works" te="ఎలా పనిచేస్తుంది" /></Link>
+            <Link href="/#features" onClick={closeMenu}><L en="Features" te="ఫీచర్లు" /></Link>
+            <Link href="/pricing" onClick={closeMenu}><L en="Pricing" te="ధరలు" /></Link>
+            <Link href="/about" onClick={closeMenu}><L en="About" te="మా గురించి" /></Link>
+            <Link href="/contact" onClick={closeMenu}><L en="Contact" te="సంప్రదించండి" /></Link>
+            <a href="https://app.aquarythu.com/login" onClick={closeMenu}><L en="Log in" te="లాగిన్" /></a>
           </div>
         </nav>
       )}

@@ -1,5 +1,6 @@
 "use client";
 import Link from 'next/link';
+import { L } from './LangProvider';
 
 export default function Footer() {
   // On the homepage, smooth-scroll to the section. On other pages the element
@@ -25,27 +26,27 @@ export default function Footer() {
         <div className="footer-content">
           <div className="footer-brand">
             <img src="/logo-white.png" alt="AquaRythu" width={144} height={48} loading="lazy" decoding="async" style={{ height: '48px', width: 'auto', marginBottom: '12px' }} />
-            <p>Shrimp farm management software for India.</p>
+            <p><L en="Shrimp farm management software for India." te="భారతదేశానికి రొయ్యల ఫార్మ్ నిర్వహణ సాఫ్ట్‌వేర్." /></p>
           </div>
           <div className="footer-links">
             <div className="link-group">
-              <p className="link-group-title">Product</p>
-              <a href="/how-it-works">How It Works</a>
-              <a href="/pricing">Pricing</a>
-              <Link href="/#features" onClick={(e) => handleScroll(e, 'features')}>Features</Link>
-              <Link href="/#faq" onClick={(e) => handleScroll(e, 'faq')}>FAQ</Link>
+              <p className="link-group-title"><L en="Product" te="ఉత్పత్తి" /></p>
+              <a href="/how-it-works"><L en="How It Works" te="ఎలా పనిచేస్తుంది" /></a>
+              <a href="/pricing"><L en="Pricing" te="ధరలు" /></a>
+              <Link href="/#features" onClick={(e) => handleScroll(e, 'features')}><L en="Features" te="ఫీచర్లు" /></Link>
+              <Link href="/#faq" onClick={(e) => handleScroll(e, 'faq')}><L en="FAQ" te="తరచుగా ప్రశ్నలు" /></Link>
             </div>
             <div className="link-group">
-              <p className="link-group-title">Company</p>
-              <a href="/about">About Us</a>
-              <a href="/contact">Contact</a>
-              <a href="/privacy">Privacy Policy</a>
-              <a href="/terms">Terms of Service</a>
+              <p className="link-group-title"><L en="Company" te="కంపెనీ" /></p>
+              <a href="/about"><L en="About Us" te="మా గురించి" /></a>
+              <a href="/contact"><L en="Contact" te="సంప్రదించండి" /></a>
+              <a href="/privacy"><L en="Privacy Policy" te="గోప్యతా విధానం" /></a>
+              <a href="/terms"><L en="Terms of Service" te="సేవా నిబంధనలు" /></a>
             </div>
           </div>
         </div>
         <div className="footer-bottom">
-          <p>&copy; {new Date().getFullYear()} AquaRythu Inc. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} AquaRythu Inc. <L en="All rights reserved." te="అన్ని హక్కులు రిజర్వ్ చేయబడ్డాయి." /></p>
         </div>
       </div>
       <style>{`
