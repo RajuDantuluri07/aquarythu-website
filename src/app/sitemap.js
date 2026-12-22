@@ -10,6 +10,7 @@ const PAGES = [
   { path: '', lastModified: '2026-12-22', changeFrequency: 'weekly', priority: 1 },
   { path: '/how-it-works', lastModified: '2026-11-17', changeFrequency: 'monthly', priority: 0.9 },
   { path: '/pricing', lastModified: '2026-12-22', changeFrequency: 'monthly', priority: 0.9 },
+  { path: '/fcr-calculator', lastModified: '2026-12-23', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/about', lastModified: '2026-11-17', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/contact', lastModified: '2026-12-22', changeFrequency: 'yearly', priority: 0.6 },
   { path: '/privacy', lastModified: '2026-11-17', changeFrequency: 'yearly', priority: 0.3 },

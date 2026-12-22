@@ -33,6 +33,7 @@ export default function Footer() {
               <p className="link-group-title"><L en="Product" te="ఉత్పత్తి" /></p>
               <a href="/how-it-works"><L en="How It Works" te="ఎలా పనిచేస్తుంది" /></a>
               <a href="/pricing"><L en="Pricing" te="ధరలు" /></a>
+              <a href="/fcr-calculator"><L en="FCR Calculator" te="FCR కాలిక్యులేటర్" /></a>
               <Link href="/#features" onClick={(e) => handleScroll(e, 'features')}><L en="Features" te="ఫీచర్లు" /></Link>
               <Link href="/#faq" onClick={(e) => handleScroll(e, 'faq')}><L en="FAQ" te="తరచుగా ప్రశ్నలు" /></Link>
             </div>
