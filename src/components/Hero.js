@@ -1,5 +1,6 @@
 import InteractiveFeedCard from "./InteractiveFeedCard";
 import CountUp from "./CountUp";
+import RotatingWord from "./RotatingWord";
 import { L } from "./LangProvider";
 
 const PLATFORM_STATS = {
@@ -15,8 +16,10 @@ export default function Hero() {
       <div className="container hero-container">
         <div className="hero-content">
           <h1 className="hero-title">
-            <span className="hero-title-line"><L en="Know your feed." te="మీ ఫీడ్ తెలుసుకోండి." /></span>
-            <span className="hero-title-line highlight-blue"><L en="FCR. Profit." te="FCR. లాభం." /></span>
+            <span className="sr-only"><L en="Know your feed, FCR and profit." te="మీ ఫీడ్, FCR, లాభం తెలుసుకోండి." /></span>
+            <span className="hero-title-line" aria-hidden="true">
+              <L en="Know your " te="మీ " /><RotatingWord /><L en="." te=" తెలుసుకోండి." />
+            </span>
           </h1>
           <p className="hero-subtitle">
             <L
@@ -73,6 +76,7 @@ export default function Hero() {
       </div>
 
       <style>{`
+        .sr-only { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
         .hero-section {
           padding-top: 72px;
           padding-bottom: 60px;
