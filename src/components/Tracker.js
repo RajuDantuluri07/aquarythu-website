@@ -3,8 +3,9 @@
 import { useEffect } from "react";
 import Script from "next/script";
 import { track } from "@/lib/track";
+import { GA_ID as DEFAULT_GA_ID } from "@/lib/site";
 
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID || DEFAULT_GA_ID;
 
 function sectionOf(el) {
   const s = el.closest("header, footer, section, [data-loc]");
