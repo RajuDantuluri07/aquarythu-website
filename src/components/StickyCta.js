@@ -25,17 +25,15 @@ export default function StickyCta() {
 
   return (
     <div className={`sticky-cta${show ? " on" : ""}`} data-loc="sticky-bar" aria-hidden={!show}>
-      <a href="https://app.aquarythu.com/login" className="sc-start" tabIndex={show ? 0 : -1}>
-        <L en="Start free" te="ఉచితంగా ప్రారంభించండి" />
-      </a>
       <a
         href="https://play.google.com/store/apps/details?id=com.aquarythu.app&hl=en_IN"
-        className="sc-play"
+        className="sc-download"
         target="_blank"
         rel="noopener noreferrer"
         tabIndex={show ? 0 : -1}
       >
-        <img src="/google-play-badge.png" alt="Get it on Google Play" width={216} height={64} />
+        <svg className="sc-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M5 2.6v18.8c0 .6.6.9 1.1.6l15-9.4c.5-.3.5-1 0-1.3l-15-9.3C5.6 1.7 5 2 5 2.6z"/></svg>
+        <L en="Download the app" te="యాప్ డౌన్‌లోడ్ చేయండి" />
       </a>
       <style>{`
         .sticky-cta { display: none; }
@@ -48,9 +46,7 @@ export default function StickyCta() {
             transform: translateY(110%); transition: transform 0.25s ease;
           }
           .sticky-cta.on { transform: none; }
-          .sc-start, .sc-play { flex: 1 1 0; width: 0; min-width: 0; height: 48px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
-          .sc-start { background: var(--color-primary); color: #fff; font-weight: 600; font-size: 16px; line-height: 1.2; text-align: center; border-radius: 10px; padding: 0 8px; }
-          .sc-play img { height: 100%; width: 100%; object-fit: contain; display: block; }
+          .sc-download { flex: 1; height: 50px; display: flex; align-items: center; justify-content: center; gap: 10px; background: var(--color-primary); color: #fff; font-weight: 700; font-size: 17px; border-radius: 12px; }
         }
         @media (prefers-reduced-motion: reduce) { .sticky-cta { transition: none; } }
       `}</style>
