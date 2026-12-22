@@ -126,6 +126,7 @@ export default function InteractiveFeedCard() {
             <span className="ic-dot" aria-hidden="true" />
             <div><p lang={t('en', 'te')}>{t('FCR = feed used ÷ biomass gained. Lower is better.', 'FCR = వాడిన ఫీడ్ ÷ పెరిగిన బయోమాస్. తక్కువైతే మంచిది.')}</p></div>
           </div>
+          <a className="ic-link" href="/fcr-calculator">{t('Calculate your own FCR →', 'మీ స్వంత FCR లెక్కించండి →')}</a>
         </div>
       )}
 
@@ -193,6 +194,8 @@ export default function InteractiveFeedCard() {
         .ic-step button { width: 44px; height: 44px; border-radius: 12px; border: 1px solid #D5DEE8; background: #fff; font-size: 24px; cursor: pointer; color: #0B1B33; }
         .ic-step button:focus-visible { outline: 3px solid #017FE3; outline-offset: 2px; }
         .ic-step output { font-size: 30px; font-weight: 700; min-width: 140px; text-align: center; color: #0B1B33; }
+        .ic-link { display: inline-block; margin-top: 10px; font-size: 14px; font-weight: 600; color: #017FE3; }
+        .ic-link:hover { text-decoration: underline; }
         .ic-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
         .ic-pond { margin: 0; font-size: 18px; font-weight: 600; color: #0B1B33; }
         .ic-meta { margin: 2px 0 0; font-size: 13px; color: #52647A; }
