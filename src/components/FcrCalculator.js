@@ -12,9 +12,13 @@ const BANDS = [
   { max: Infinity, label: "Too high", color: "#E5484D", note: "Above 1.6. Feed is being wasted or growth is behind." },
 ];
 
-const num = (n, d = 0) =>
-  Number(n).toLocaleString("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d });
+const num = (n) => {
+  const x = Number(n);
+  const d = Math.abs(x) < 100 && !Number.isInteger(x) ? 2 : 0;
+  return x.toLocaleString("en-IN", { minimumFractionDigits: 0, maximumFractionDigits: d });
+};
 const read = (v) => (v === "" ? NaN : Number(v));
+const zero = (v) => (v === "" ? 0 : Number(v)); // optional fields
 
 export default function FcrCalculator() {
   const [mode, setMode] = useState("biomass"); // "biomass" | "count"
@@ -35,15 +39,20 @@ export default function FcrCalculator() {
   const biomass =
     mode === "biomass"
       ? read(biomassIn)
-      : (read(count) * read(abw)) / 1000 + (harvested === "" ? 0 : read(harvested));
-  const valid = feedKg > 0 && biomass > 0 && Number.isFinite(feedKg) && Number.isFinite(biomass);
+      : zero(count) * zero(abw) / 1000 + zero(harvested);
+  const anyNegative = (mode === "biomass" ? [feed, biomassIn] : [feed, count, abw, harvested]).some((v) => Number(v) < 0);
+  const valid = !anyNegative && feedKg > 0 && biomass > 0 && Number.isFinite(feedKg) && Number.isFinite(biomass);
   const fcr = valid ? feedKg / biomass : null;
   const band = fcr ? BANDS.find((b) => fcr <= b.max) : null;
 
-  // Feed that a 0.1 lower FCR would save on this biomass.
-  const saveKg = valid ? biomass * 0.1 : 0;
+  // Savings: same biomass, FCR 0.1 lower. Feed needed = FCR x biomass, so the
+  // difference is exactly biomass x 0.1 kg.
+  const betterFcr = valid ? fcr - 0.1 : null;
+  const showSave = valid && betterFcr >= 0.5 && biomass * 0.1 >= 1;
+  const saveKg = showSave ? Math.round(biomass * 0.1) : 0;
+  const feedAtBetter = showSave ? feedKg - saveKg : 0;
   const p = read(price);
-  const saveRs = valid && p > 0 ? saveKg * p : null;
+  const saveRs = showSave && p > 0 ? saveKg * p : null;
 
   const shareText = valid
     ? `My shrimp pond FCR is ${fcr.toFixed(2)} (${band.label}): ${num(feedKg)} kg feed for ${num(biomass)} kg of shrimp. Check yours: https://aquarythu.com/fcr-calculator`
@@ -95,25 +104,32 @@ export default function FcrCalculator() {
             <p className="fc-note">{band.note}</p>
           </>
         ) : (
-          <p className="fc-note">Enter the feed used and the biomass to see your FCR.</p>
+          <p className="fc-note">{anyNegative ? "Numbers cannot be negative." : "Enter the feed used and the biomass (both above zero) to see your FCR."}</p>
         )}
       </div>
 
-      {valid && (
+      {valid && showSave && (
         <div className="fc-save">
           <p>
-            <b>Each 0.1 lower FCR</b> would save about <b>{num(saveKg)} kg</b> of feed on this biomass
-            {saveRs ? <> (about <b>₹{num(saveRs)}</b>)</> : null}.
+            <b>What a 0.1 lower FCR is worth.</b> Same {num(biomass)} kg of shrimp at FCR {betterFcr.toFixed(2)}
+            {" "}instead of {fcr.toFixed(2)} needs about <b>{num(feedAtBetter)} kg</b> of feed instead of {num(feedKg)} kg:
+            you save <b>{num(saveKg)} kg</b>{saveRs ? <> (about <b>₹{num(saveRs)}</b>)</> : null}.
           </p>
           <label className="fc-pricerow">
             Feed price ₹
             <input aria-label="Feed price per kg" className="fc-price" inputMode="decimal" type="number" min="0" value={price} onChange={bind(setPrice)} />
             per kg
           </label>
+        </div>
+      )}
+
+      {valid && (
+        <div className="fc-save">
           <div className="fc-actions">
             <a className="fc-btn" href="https://app.aquarythu.com/login" data-track="fcr_calc_start_free">Track this pond free in AquaRythu</a>
             <a className="fc-btn alt" href={`https://wa.me/?text=${encodeURIComponent(shareText)}`} target="_blank" rel="noopener noreferrer" data-track="fcr_calc_share">Share on WhatsApp</a>
           </div>
+          <p className="fc-play">Prefer the Android app? <a href="https://play.google.com/store/apps/details?id=com.aquarythu.app&hl=en_IN" target="_blank" rel="noopener noreferrer">Get it on Google Play</a></p>
         </div>
       )}
 
@@ -139,6 +155,8 @@ export default function FcrCalculator() {
         .fc-pricerow .fc-price { width: 80px; font-size: 15px; padding: 6px 8px; border-radius: 8px; }
         .fc-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
         .fc-btn { flex: 1 1 220px; text-align: center; padding: 13px 16px; border-radius: 12px; background: var(--color-primary); color: #fff; font-weight: 600; font-size: 15px; }
+        .fc-play { margin: 12px 0 0; font-size: 14px; color: #52647A; text-align: center; }
+        .fc-play a { color: #017FE3; font-weight: 600; }
         .fc-btn:hover { background: var(--color-primary-hover); }
         .fc-btn.alt { background: #fff; color: #0B1B33; border: 1px solid #D5DEE8; }
         @media (max-width: 480px) { .fc-card { padding: 18px; } .fc-num { font-size: 38px; } .fc-modes button { font-size: 13px; } }
