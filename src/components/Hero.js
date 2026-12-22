@@ -13,16 +13,12 @@ export default function Hero() {
     <section className="hero-section">
       <div className="container hero-container">
         <div className="hero-content">
-          <p className="hero-eyebrow">Shrimp farm management app for Vannamei farmers</p>
           <h1 className="hero-title">
             <span className="hero-title-line">Know your feed.</span>
             <span className="hero-title-line">Know your FCR.</span>
             <span className="hero-title-line highlight-blue">Know your profit.</span>
           </h1>
           <p className="hero-te" lang="te">మీ ఫీడ్, FCR, లాభం — అన్నీ ఒకే యాప్‌లో</p>
-          <p className="hero-subtitle">
-            Manage ponds, feed, water quality, sampling, harvests and farm records — all in one app.
-          </p>
           <div className="hero-cta-group">
             <a href="https://app.aquarythu.com/login" className="hero-start-free">
               Start free
@@ -42,7 +38,6 @@ export default function Hero() {
               />
             </a>
           </div>
-          <p className="hero-trust">Free for 1 farm · No card needed · Works offline</p>
         </div>
         
         <div className="hero-visual">
@@ -259,7 +254,7 @@ export default function Hero() {
         .platform-stats {
           width: 100%;
           max-width: 900px;
-          margin: 48px auto 0;
+          margin: 32px auto 0;
           display: flex;
           justify-content: space-between;
           align-items: center;
@@ -276,7 +271,7 @@ export default function Hero() {
 
         .stat-number {
           font-family: var(--font-main);
-          font-size: 36px;
+          font-size: 26px;
           font-weight: 700;
           color: #017FE3;
           line-height: 1.1;
@@ -284,7 +279,7 @@ export default function Hero() {
 
         .stat-label {
           font-family: var(--font-main);
-          font-size: 13px;
+          font-size: 12px;
           font-weight: 600;
           color: #52647A;
           letter-spacing: 1px;
@@ -293,7 +288,7 @@ export default function Hero() {
 
         .stat-divider {
           width: 1px;
-          height: 40px;
+          height: 28px;
           background-color: rgba(0, 0, 0, 0.08);
         }
 
@@ -400,7 +395,7 @@ export default function Hero() {
           }
           
           .stat-number {
-            font-size: 28px;
+            font-size: 22px;
           }
           
           .stat-divider {

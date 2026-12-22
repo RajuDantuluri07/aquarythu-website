@@ -1,4 +1,5 @@
 import ContactPage from '@/components/ContactPage';
+import WhatsAppButton from '@/components/WhatsAppButton';
 import { pageMetadata } from '@/lib/site';
 
 // Server wrapper so the route can export metadata (the form itself is a
@@ -11,5 +12,10 @@ export const metadata = pageMetadata({
 });
 
 export default function Contact() {
-  return <ContactPage />;
+  return (
+    <>
+      <ContactPage />
+      <WhatsAppButton />
+    </>
+  );
 }

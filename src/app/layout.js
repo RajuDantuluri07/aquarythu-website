@@ -1,6 +1,5 @@
 import { Google_Sans } from "next/font/google";
 import "./globals.css";
-import WhatsAppButton from "@/components/WhatsAppButton";
 import { SITE_URL, SITE_NAME, SUPPORT_EMAIL, APP_URL, pageMetadata } from "@/lib/site";
 
 const HOME_DESCRIPTION =
@@ -104,7 +103,6 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         {children}
-        <WhatsAppButton />
       </body>
     </html>
   );
