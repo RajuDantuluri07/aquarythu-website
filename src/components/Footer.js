@@ -1,4 +1,5 @@
 "use client";
+import Link from 'next/link';
 
 export default function Footer() {
   // On the homepage, smooth-scroll to the section. On other pages the element
@@ -30,9 +31,9 @@ export default function Footer() {
             <div className="link-group">
               <p className="link-group-title">Product</p>
               <a href="/how-it-works">How It Works</a>
-              <a href="/#features" onClick={(e) => handleScroll(e, 'features')}>Features</a>
-              <a href="/#faq" onClick={(e) => handleScroll(e, 'faq')}>FAQ</a>
-              <a href="https://app.aquarythu.com/">Start free trial</a>
+              <a href="/pricing">Pricing</a>
+              <Link href="/#features" onClick={(e) => handleScroll(e, 'features')}>Features</Link>
+              <Link href="/#faq" onClick={(e) => handleScroll(e, 'faq')}>FAQ</Link>
             </div>
             <div className="link-group">
               <p className="link-group-title">Company</p>

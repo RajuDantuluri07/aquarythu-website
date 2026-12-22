@@ -18,6 +18,7 @@ Key facts:
 
 - [Home](https://aquarythu.com/): overview, features and FAQ
 - [How AquaRythu Works](https://aquarythu.com/how-it-works): step-by-step from farm setup to harvest and crop economics
+- [Pricing](https://aquarythu.com/pricing): plans in INR - Free (1 farm, 2 ponds), Crop Pass ₹99 per crop (1 farm, 10 ponds, 180 days), PRO ₹299 per year (3 farms, 30 ponds), Enterprise ₹999 per year (10 farms, 100 ponds)
 - [About](https://aquarythu.com/about): mission and product facts
 - [Contact](https://aquarythu.com/contact): support form and email
 
