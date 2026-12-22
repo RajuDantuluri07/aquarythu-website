@@ -1,10 +1,11 @@
-import SmartFeedCard from "./SmartFeedCard";
+import InteractiveFeedCard from "./InteractiveFeedCard";
+import CountUp from "./CountUp";
 
 const PLATFORM_STATS = {
-  farms: "120+",
-  ponds: "360+",
-  acres: "798+",
-  languages: "8",
+  farms: 120,
+  ponds: 360,
+  acres: 798,
+  languages: 8,
 };
 
 export default function Hero() {
@@ -12,10 +13,13 @@ export default function Hero() {
     <section className="hero-section">
       <div className="container hero-container">
         <div className="hero-content">
+          <p className="hero-eyebrow">Shrimp farm management app for Vannamei farmers</p>
           <h1 className="hero-title">
-            <span className="hero-title-line">Smart Shrimp Farming App</span>
-            <span className="hero-title-line highlight-blue">Built for Shrimp Farmers</span>
+            <span className="hero-title-line">Know your feed.</span>
+            <span className="hero-title-line">Know your FCR.</span>
+            <span className="hero-title-line highlight-blue">Know your profit.</span>
           </h1>
+          <p className="hero-te" lang="te">మీ ఫీడ్, FCR, లాభం — అన్నీ ఒకే యాప్‌లో</p>
           <p className="hero-subtitle">
             Manage ponds, feed, water quality, sampling, harvests and farm records — all in one app.
           </p>
@@ -38,30 +42,31 @@ export default function Hero() {
               />
             </a>
           </div>
+          <p className="hero-trust">Free for 1 farm · No card needed · Works offline</p>
         </div>
         
         <div className="hero-visual">
-          <SmartFeedCard />
+          <InteractiveFeedCard />
         </div>
 
         <div className="platform-stats">
           <div className="stat-item">
-            <span className="stat-number">{PLATFORM_STATS.farms}</span>
+            <span className="stat-number"><CountUp to={PLATFORM_STATS.farms} suffix="+" /></span>
             <span className="stat-label">FARMS</span>
           </div>
           <div className="stat-divider"></div>
           <div className="stat-item">
-            <span className="stat-number">{PLATFORM_STATS.ponds}</span>
+            <span className="stat-number"><CountUp to={PLATFORM_STATS.ponds} suffix="+" /></span>
             <span className="stat-label">PONDS</span>
           </div>
           <div className="stat-divider hidden-mobile"></div>
           <div className="stat-item">
-            <span className="stat-number">{PLATFORM_STATS.acres}</span>
+            <span className="stat-number"><CountUp to={PLATFORM_STATS.acres} suffix="+" /></span>
             <span className="stat-label">ACRES</span>
           </div>
           <div className="stat-divider"></div>
           <div className="stat-item">
-            <span className="stat-number">{PLATFORM_STATS.languages}</span>
+            <span className="stat-number"><CountUp to={PLATFORM_STATS.languages} /></span>
             <span className="stat-label">LANGUAGES</span>
           </div>
         </div>
@@ -114,6 +119,30 @@ export default function Hero() {
           align-items: center;
           z-index: 2;
           margin-bottom: -16px; /* Pulls the image closer to the CTA */
+        }
+
+        .hero-eyebrow {
+          margin: 0 0 14px;
+          font-family: var(--font-main);
+          font-size: 14px;
+          font-weight: 600;
+          letter-spacing: 0.6px;
+          text-transform: uppercase;
+          color: var(--color-primary);
+        }
+
+        .hero-te {
+          margin: 12px 0 0;
+          font-size: 20px;
+          font-weight: 500;
+          color: #0B1B33;
+        }
+
+        .hero-trust {
+          margin: 14px 0 0;
+          font-family: var(--font-main);
+          font-size: 14px;
+          color: #52647A;
         }
 
         .hero-title {
@@ -310,6 +339,8 @@ export default function Hero() {
             box-sizing: border-box;
             margin: 0 auto;
           }
+          .hero-te { font-size: 17px; }
+          .hero-eyebrow { font-size: 12px; }
           .hero-subtitle {
             font-size: 19px;
             line-height: 1.55;
