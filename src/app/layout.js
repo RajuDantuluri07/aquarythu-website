@@ -1,6 +1,7 @@
 import { Google_Sans } from "next/font/google";
 import "./globals.css";
 import { LangProvider } from "@/components/LangProvider";
+import Tracker from "@/components/Tracker";
 import { SITE_URL, SITE_NAME, SUPPORT_EMAIL, APP_URL, pageMetadata } from "@/lib/site";
 
 const HOME_DESCRIPTION =
@@ -104,6 +105,7 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <LangProvider>{children}</LangProvider>
+        <Tracker />
       </body>
     </html>
   );

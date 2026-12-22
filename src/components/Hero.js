@@ -1,6 +1,7 @@
 import InteractiveFeedCard from "./InteractiveFeedCard";
 import CountUp from "./CountUp";
 import RotatingWord from "./RotatingWord";
+import HeroFocus from "./HeroFocus";
 import { L } from "./LangProvider";
 
 const PLATFORM_STATS = {
@@ -12,6 +13,7 @@ const PLATFORM_STATS = {
 
 export default function Hero() {
   return (
+    <HeroFocus>
     <section className="hero-section">
       <div className="container hero-container">
         <div className="hero-content">
@@ -471,5 +473,6 @@ export default function Hero() {
         }
       `}</style>
     </section>
+    </HeroFocus>
   );
 }
