@@ -30,22 +30,17 @@ export default function Hero() {
             />
           </p>
           <div className="hero-cta-group">
-            <a href="https://app.aquarythu.com/login" className="hero-start-free">
-              <L en="Start free" te="ఉచితంగా ప్రారంభించండి" />
-            </a>
             <a
               href="https://play.google.com/store/apps/details?id=com.aquarythu.app&hl=en_IN"
-              className="play-store-badge-link"
+              className="hero-download"
               target="_blank"
               rel="noopener noreferrer"
             >
-              <img
-                src="/google-play-badge.png"
-                alt="Get it on Google Play"
-                width={216}
-                height={64}
-                className="play-store-badge"
-              />
+              <svg className="dl-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M5 2.6v18.8c0 .6.6.9 1.1.6l15-9.4c.5-.3.5-1 0-1.3l-15-9.3C5.6 1.7 5 2 5 2.6z"/></svg>
+              <span className="dl-text">
+                <b><L en="Download the app" te="యాప్ డౌన్‌లోడ్ చేయండి" /></b>
+                <small><L en="Free on Google Play" te="Google Play లో ఉచితం" /></small>
+              </span>
             </a>
           </div>
         </div>
@@ -165,7 +160,6 @@ export default function Hero() {
           letter-spacing: -1.5px;
         }
 
-        .hero-start-free span[lang="te"] { font-size: 16px; }
         .hero-title span[lang="te"] { font-size: 0.72em; line-height: 1.35; }
 
         .hero-title-line {
@@ -202,43 +196,28 @@ export default function Hero() {
           margin-top: 28px;
         }
 
-        .hero-start-free {
+        .hero-download {
           display: inline-flex;
           align-items: center;
           justify-content: center;
+          gap: 12px;
+          min-width: 280px;
           height: 64px;
-          padding: 0 36px;
+          padding: 0 28px;
           font-family: var(--font-main);
-          font-size: 18px;
-          font-weight: 600;
           color: #ffffff;
           background: var(--color-primary);
-          border-radius: 12px;
+          border-radius: 14px;
+          box-shadow: 0 10px 24px rgba(1, 127, 227, 0.28);
           transition: transform 0.2s ease, background 0.2s ease;
         }
-
-        .hero-start-free:hover {
-          background: var(--color-primary-hover);
-          transform: translateY(-2px);
-        }
-
-        .play-store-badge-link {
-          display: inline-flex;
-          transition: transform 0.2s ease, opacity 0.2s ease;
-        }
-
-        .play-store-badge-link:hover {
-          transform: translateY(-2px);
-          opacity: 0.9;
-        }
-
-        .play-store-badge {
-          height: 64px;
-          width: auto;
-          display: block;
-        }
-
-
+        .hero-download:hover { background: var(--color-primary-hover); transform: translateY(-2px); }
+        .hero-download:focus-visible { outline: 3px solid #0B1B33; outline-offset: 3px; }
+        .dl-icon { flex: none; }
+        .dl-text { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.15; text-align: left; }
+        .dl-text b { font-size: 19px; font-weight: 700; }
+        .dl-text small { font-size: 13px; font-weight: 500; opacity: 0.9; margin-top: 4px; }
+        .dl-text span[lang="te"] { line-height: 1.5; }
 
         .hero-visual {
           width: 100%;
@@ -325,13 +304,14 @@ export default function Hero() {
         
         @media (max-width: 600px) {
           .hero-section {
-            padding-top: 48px;
-            padding-bottom: 32px;
+            padding-top: 22px;
+            padding-bottom: 24px;
             width: 100%;
             overflow: hidden;
             box-sizing: border-box;
           }
           .hero-container {
+            gap: 8px;
             padding-left: 24px;
             padding-right: 24px;
             width: 100%;
@@ -351,9 +331,9 @@ export default function Hero() {
           .hero-te { font-size: 17px; }
           .hero-eyebrow { font-size: 12px; }
           .hero-subtitle {
-            font-size: 19px;
-            line-height: 1.55;
-            margin-top: 22px;
+            font-size: 16px;
+            line-height: 1.45;
+            margin-top: 10px;
             max-width: 350px;
             margin-left: auto;
             margin-right: auto;
@@ -373,33 +353,11 @@ export default function Hero() {
             margin-top: 8px;
             gap: 10px;
           }
-          .hero-start-free,
-          .play-store-badge-link {
-            flex: 1 1 0;
-            min-width: 0;
-            width: 0;
-            height: 52px;
-            box-sizing: border-box;
-          }
-          .hero-start-free {
-            padding: 0 8px;
-            font-size: 16px;
-            line-height: 1.2;
-            text-align: center;
-            border-radius: 10px;
-          }
-          .play-store-badge-link {
-            justify-content: center;
-            align-items: center;
-          }
-          .play-store-badge {
-            height: 100%;
-            width: 100%;
-            object-fit: contain;
-          }
+          .hero-download { width: 100%; min-width: 0; height: 60px; padding: 0 16px; }
+          .dl-text b { font-size: 18px; }
           .hero-visual {
             padding: 0;
-            margin-top: 36px;
+            margin-top: 10px;
           }
 
           .hero-img-combined {

@@ -5,6 +5,7 @@ import Features from '@/components/Features';
 import FAQ from '@/components/FAQ';
 import CtaBand from '@/components/CtaBand';
 import Footer from '@/components/Footer';
+import StickyCta from '@/components/StickyCta';
 
 export default function Home() {
   return (
@@ -17,6 +18,7 @@ export default function Home() {
       <CtaBand />
 
       <Footer />
+      <StickyCta />
     </main>
   );
 }
