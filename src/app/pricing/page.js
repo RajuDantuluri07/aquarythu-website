@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import WhatsAppButton from '@/components/WhatsAppButton';
 import { pageMetadata, SITE_URL, APP_URL } from '@/lib/site';
 
 export const metadata = pageMetadata({
@@ -300,6 +301,7 @@ export default function Pricing() {
         </section>
       </main>
       <Footer />
+      <WhatsAppButton />
 
       <style>{`
         .pr-breadcrumb { padding-top: 20px; }

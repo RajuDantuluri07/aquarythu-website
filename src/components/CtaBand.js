@@ -9,7 +9,6 @@ export default function CtaBand() {
         <p className="cta-sub">
           Free for 1 farm and 2 ponds. Works offline at the pond. Available in 8 Indian languages.
         </p>
-        <p className="cta-te" lang="te">మీ తదుపరి పంటను స్పష్టమైన రికార్డులతో మొదలుపెట్టండి</p>
         <div className="cta-actions">
           <a href={`${APP_URL}login`} className="cta-primary">Start free</a>
           <a

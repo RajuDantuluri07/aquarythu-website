@@ -75,9 +75,9 @@ function MiniCard({ index }) {
   if (index === 1) {
     return (
       <div className="dy-mini">
-        <div className="dy-mini-head"><span>Trays eaten</span><em>-5% next round</em></div>
+        <div className="dy-mini-head"><span>Feed left in trays</span><em>-15% next round</em></div>
         <div className="dy-rings">
-          <Ring pct={100} /><Ring pct={80} /><Ring pct={80} /><Ring pct={60} />
+          <Ring pct={40} /><Ring pct={15} /><Ring pct={40} /><Ring pct={40} />
         </div>
       </div>
     );
@@ -123,7 +123,7 @@ export default function DayOnFarm() {
             <li className="dy-item" id={`day-${i + 1}`} key={m.time}>
               <span className="dy-dot" aria-hidden="true" />
               <p className="dy-time">{m.time}</p>
-              <h3>{m.title} <span lang="te">{m.titleTe}</span></h3>
+              <h3>{m.title}</h3>
               <MiniCard index={i} />
               <p className="dy-text">{m.text}</p>
               <p className="dy-text-te" lang="te">{m.textTe}</p>

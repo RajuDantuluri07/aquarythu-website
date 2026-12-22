@@ -1,9 +1,4 @@
-"use client";
-import { useState } from 'react';
-
 export default function Features() {
-  const [activeTab, setActiveTab] = useState('Feed & Growth');
-
   const categories = [
     {
       id: 'Feed & Growth',
@@ -133,7 +128,21 @@ export default function Features() {
     }
   ];
 
-  const panelId = (id) => `features-panel-${id.replace(/[^a-z]+/gi, '-').toLowerCase()}`;
+  // Six headline features as cards; the rest stay on the page as compact chips
+  // so crawlers and AI answer engines still see every feature.
+  const FEATURED = [
+    'Smart Feed',
+    'Blind Feed Generation',
+    'Growth & FCR',
+    'Water Intelligence',
+    'Profitability Tracking',
+    'Crop Reports',
+  ];
+  const all = categories.flatMap((c) =>
+    c.features.map((f) => ({ ...f, accent: c.accent, accentBg: c.accentBg }))
+  );
+  const featured = FEATURED.map((t) => all.find((f) => f.title === t));
+  const more = all.filter((f) => !FEATURED.includes(f.title));
 
   return (
     <section className="features-section" id="features">
@@ -142,247 +151,53 @@ export default function Features() {
           <h2>Features</h2>
           <p>Everything you need to plan, manage, and grow a smarter shrimp crop.</p>
         </div>
-        
-        <div className="features-tabs-container">
-          <div className="features-tabs" role="tablist" aria-label="Feature categories">
-            {categories.map((category) => (
-              <button
-                key={category.id}
-                type="button"
-                role="tab"
-                id={`${panelId(category.id)}-tab`}
-                aria-selected={activeTab === category.id}
-                aria-controls={panelId(category.id)}
-                className={`tab-btn ${activeTab === category.id ? 'active' : ''}`}
-                onClick={() => setActiveTab(category.id)}
-              >
-                {category.id}
-              </button>
-            ))}
-          </div>
+
+        <div className="features-grid">
+          {featured.map((feature) => (
+            <div
+              className="feature-card"
+              key={feature.title}
+              style={{ '--accent': feature.accent, '--accent-bg': feature.accentBg }}
+            >
+              <div className="feature-icon">{feature.icon}</div>
+              <h3 className="feature-title">{feature.title}</h3>
+              <p className="feature-desc">{feature.desc}</p>
+            </div>
+          ))}
         </div>
 
-        {/* Every panel is rendered into the static HTML so crawlers and AI
-            answer engines see all features; inactive panels are only hidden. */}
-        <div className="features-grid-wrapper">
-          {categories.map((category) => (
-          <div
-            className="features-grid"
-            key={category.id}
-            id={panelId(category.id)}
-            role="tabpanel"
-            aria-labelledby={`${panelId(category.id)}-tab`}
-            hidden={activeTab !== category.id}
-            style={{ '--accent': category.accent, '--accent-bg': category.accentBg }}
-          >
-            {category.features.map((feature, index) => (
-              <div className="feature-card" key={index}>
-                <div className="feature-card-header">
-                  <div className="feature-icon">
-                    {feature.icon}
-                  </div>
-                  <h3 className="feature-title">{feature.title}</h3>
-                </div>
-                <div className="feature-content">
-                  <p className="feature-desc">{feature.desc}</p>
-                </div>
-              </div>
+        <div className="features-more">
+          <p>Also included:</p>
+          <ul>
+            {more.map((f) => (
+              <li key={f.title} title={f.desc}>{f.title}</li>
             ))}
-          </div>
-          ))}
+          </ul>
         </div>
       </div>
 
       <style>{`
-        .features-section {
-          padding: 60px 0 80px;
-          background-color: #ffffff; /* Clean white background */
-        }
-
-        .features-header {
-          text-align: center;
-          max-width: 600px;
-          margin: 0 auto 32px;
-        }
-
-        .features-header h2 {
-          font-family: var(--font-main);
-          font-size: 42px;
-          line-height: 1.15;
-          font-weight: 600;
-          letter-spacing: -1px;
-          color: #0B1B33;
-          margin-bottom: 16px;
-        }
-
-        .features-header p {
-          font-family: var(--font-main);
-          font-size: 16px;
-          line-height: 26px;
-          font-weight: 400;
-          color: #52647A;
-        }
-
-        .features-tabs-container {
-          display: flex;
-          justify-content: center;
-          margin-bottom: 32px;
-          width: 100%;
-        }
-
-        .features-tabs {
-          display: flex;
-          background: #f8fafc;
-          padding: 6px;
-          border-radius: 12px;
-          border: 1px solid rgba(0,0,0,0.04);
-          overflow-x: auto;
-          scrollbar-width: none; /* Firefox */
-          max-width: 100%;
-        }
-
-        .features-tabs::-webkit-scrollbar {
-          display: none; /* Safari and Chrome */
-        }
-
-        .tab-btn {
-          background: transparent;
-          border: none;
-          padding: 12px 24px;
-          border-radius: 8px;
-          font-size: 1.05rem;
-          font-weight: 500;
-          color: #64748b;
-          cursor: pointer;
-          transition: all 0.25s ease;
-          white-space: nowrap;
-        }
-
-        .tab-btn:hover {
-          color: var(--color-text-main);
-        }
-
-        .tab-btn.active {
-          background: #ffffff;
-          color: var(--color-primary-strong);
-          box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-          font-weight: 600;
-        }
-
-        .features-grid-wrapper {
-          min-height: 380px; /* Keeps height stable during transitions */
-          position: relative;
-        }
-
-        .features-grid {
-          display: grid;
-          grid-template-columns: repeat(2, 1fr);
-          gap: 24px;
-          animation: fadeSlideUp 0.4s ease forwards;
-        }
-
-        .features-grid[hidden] {
-          display: none;
-        }
-
-        @keyframes fadeSlideUp {
-          from {
-            opacity: 0;
-            transform: translateY(10px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-
-        .feature-card {
-          background-color: #ffffff;
-          border: 1px solid #f1f5f9;
-          border-radius: 12px;
-          padding: 24px;
-          display: flex;
-          flex-direction: column;
-          align-items: flex-start;
-          transition: border-color 0.2s ease, box-shadow 0.2s ease;
-          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
-          height: 100%;
-        }
-
-        .feature-card:hover {
-          border-color: var(--accent, #e2e8f0);
-          box-shadow: 0 8px 30px rgba(1, 127, 227, 0.05);
-        }
-        
-        .feature-card-header {
-          display: flex;
-          align-items: center;
-          gap: 16px;
-          margin-bottom: 12px;
-        }
-
-        .feature-icon {
-          flex: none;
-          width: 52px;
-          height: 52px;
-          background-color: var(--accent-bg, rgba(1, 127, 227, 0.1));
-          color: var(--accent, var(--color-primary));
-          border-radius: 14px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          transition: transform 0.2s ease;
-        }
-
-        .feature-card:hover .feature-icon {
-          transform: scale(1.08) rotate(-3deg);
-        }
-
-        .feature-icon svg {
-          width: 28px;
-          height: 28px;
-          stroke-width: 1.75;
-        }
-
-        .feature-title {
-          font-family: var(--font-main);
-          font-size: 18px;
-          font-weight: 600;
-          color: #0B1B33;
-          margin: 0;
-        }
-
-        .feature-desc {
-          font-family: var(--font-main);
-          font-size: 16px;
-          font-weight: 400;
-          color: #52647A;
-          line-height: 26px;
-          margin: 0;
-        }
-
-        @media (max-width: 900px) {
-          .features-grid {
-            grid-template-columns: 1fr;
-          }
-          .features-grid-wrapper {
-            min-height: auto;
-          }
-        }
-
+        .features-section { padding: 64px 0 72px; background-color: #ffffff; }
+        .features-header { text-align: center; max-width: 600px; margin: 0 auto 36px; }
+        .features-header h2 { font-family: var(--font-main); font-size: 38px; line-height: 1.15; font-weight: 600; letter-spacing: -1px; color: #0B1B33; margin: 0 0 12px; }
+        .features-header p { font-family: var(--font-main); font-size: 16px; line-height: 26px; color: #52647A; margin: 0; }
+        .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .feature-card { background: #fff; border: 1px solid #eef2f6; border-radius: 16px; padding: 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.02); transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+        .feature-card:hover { border-color: var(--accent); box-shadow: 0 8px 30px rgba(1,127,227,0.07); }
+        .feature-icon { width: 52px; height: 52px; border-radius: 14px; background: var(--accent-bg); color: var(--accent); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; transition: transform 0.2s ease; }
+        .feature-card:hover .feature-icon { transform: scale(1.08) rotate(-3deg); }
+        .feature-icon svg { width: 28px; height: 28px; stroke-width: 1.75; }
+        .feature-title { font-family: var(--font-main); font-size: 18px; font-weight: 600; color: #0B1B33; margin: 0 0 8px; }
+        .feature-desc { font-family: var(--font-main); font-size: 15px; line-height: 24px; color: #52647A; margin: 0; }
+        .features-more { margin-top: 28px; display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+        .features-more p { margin: 0; font-family: var(--font-main); font-size: 14px; font-weight: 600; color: #52647A; }
+        .features-more ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+        .features-more li { font-family: var(--font-main); font-size: 13px; font-weight: 500; color: #0B1B33; background: #F1F5F9; padding: 6px 12px; border-radius: 999px; }
+        @media (max-width: 900px) { .features-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 600px) {
-          .features-section {
-            padding: 60px 0;
-          }
-          .features-tabs {
-            justify-content: flex-start;
-            padding: 4px;
-            padding-right: 24px; /* Ensure last tab is not cut off when scrolling */
-          }
-          .tab-btn {
-            padding: 10px 16px;
-            font-size: 0.95rem;
-          }
+          .features-section { padding: 48px 0; }
+          .features-header h2 { font-size: 28px; }
+          .features-grid { grid-template-columns: 1fr; }
         }
       `}</style>
     </section>
