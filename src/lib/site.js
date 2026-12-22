@@ -10,6 +10,8 @@ export const WHATSAPP_NUMBER = '918179363691';
 export const WHATSAPP_MESSAGE = 'Hi AquaRythu, I have a question about the app.';
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 export const APP_URL = 'https://app.aquarythu.com/';
+// Public Google Analytics 4 web stream ID (visible in page source by design, not a secret).
+export const GA_ID = 'G-GV5L8N04EX';
 
 export const OG_IMAGE = {
   url: '/og-image.jpg',
