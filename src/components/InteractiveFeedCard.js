@@ -221,7 +221,13 @@ export default function InteractiveFeedCard() {
         @keyframes ic-pop { from { transform: scale(0.85); opacity: 0.4; } to { transform: scale(1); opacity: 1; } }
         @media (prefers-reduced-motion: reduce) { .ic-view, .ic-number, .ic-ring, .ic-advice, .ic-tray { animation: none; transition: none; } }
         @media (max-width: 480px) {
-          .ic-card { padding: 18px; border-radius: 16px; }
+          .ic-card { padding: 14px; border-radius: 16px; }
+          .ic-tabs { margin-top: 10px; }
+          .ic-label { margin-top: 12px; }
+          .ic-legend { display: none; }
+          .ic-advice { margin-top: 10px; padding: 10px 12px; }
+          .ic-feed { margin-top: 12px; padding-top: 12px; }
+          .ic-body { min-height: 190px; }
           .ic-ring { width: 50px; height: 50px; }
           .ic-ring b { width: 36px; height: 36px; font-size: 11px; }
           .ic-number { font-size: 30px; }

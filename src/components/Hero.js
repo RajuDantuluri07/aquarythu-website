@@ -325,13 +325,14 @@ export default function Hero() {
         
         @media (max-width: 600px) {
           .hero-section {
-            padding-top: 48px;
-            padding-bottom: 32px;
+            padding-top: 22px;
+            padding-bottom: 24px;
             width: 100%;
             overflow: hidden;
             box-sizing: border-box;
           }
           .hero-container {
+            gap: 8px;
             padding-left: 24px;
             padding-right: 24px;
             width: 100%;
@@ -351,9 +352,9 @@ export default function Hero() {
           .hero-te { font-size: 17px; }
           .hero-eyebrow { font-size: 12px; }
           .hero-subtitle {
-            font-size: 19px;
-            line-height: 1.55;
-            margin-top: 22px;
+            font-size: 16px;
+            line-height: 1.45;
+            margin-top: 10px;
             max-width: 350px;
             margin-left: auto;
             margin-right: auto;
@@ -399,7 +400,7 @@ export default function Hero() {
           }
           .hero-visual {
             padding: 0;
-            margin-top: 36px;
+            margin-top: 10px;
           }
 
           .hero-img-combined {
