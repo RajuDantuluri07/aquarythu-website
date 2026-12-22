@@ -353,25 +353,44 @@ export default function Hero() {
             margin-left: auto;
             margin-right: auto;
           }
+          /* Mobile: text, then the pond demo, then both CTAs side by side (1 x 2, same size) */
+          .hero-content { display: contents; }
+          .hero-title { order: 1; }
+          .hero-subtitle { order: 2; }
+          .hero-visual { order: 3; }
+          .hero-cta-group { order: 4; }
+          .platform-stats { order: 5; }
           .hero-cta-group {
-            flex-direction: column;
+            flex-direction: row;
+            flex-wrap: nowrap;
             width: 100%;
-            margin-top: 26px;
-            gap: 12px;
+            max-width: 340px;
+            margin-top: 8px;
+            gap: 10px;
+          }
+          .hero-start-free,
+          .play-store-badge-link {
+            flex: 1 1 0;
+            min-width: 0;
+            width: 0;
+            height: 52px;
+            box-sizing: border-box;
+          }
+          .hero-start-free {
+            padding: 0 8px;
+            font-size: 16px;
+            line-height: 1.2;
+            text-align: center;
+            border-radius: 10px;
           }
           .play-store-badge-link {
             justify-content: center;
+            align-items: center;
           }
-          .hero-start-free {
-            height: 56px;
-            width: 100%;
-            max-width: 340px;
-            white-space: nowrap;
-            align-self: center;
-          }
-
           .play-store-badge {
-            height: 56px;
+            height: 100%;
+            width: 100%;
+            object-fit: contain;
           }
           .hero-visual {
             padding: 0;
