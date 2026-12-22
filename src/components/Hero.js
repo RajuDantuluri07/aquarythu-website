@@ -1,15 +1,7 @@
 import InteractiveFeedCard from "./InteractiveFeedCard";
-import CountUp from "./CountUp";
 import RotatingWord from "./RotatingWord";
 import HeroFocus from "./HeroFocus";
 import { L } from "./LangProvider";
-
-const PLATFORM_STATS = {
-  farms: 120,
-  ponds: 360,
-  acres: 798,
-  languages: 8,
-};
 
 export default function Hero() {
   return (
@@ -49,27 +41,9 @@ export default function Hero() {
           <InteractiveFeedCard />
         </div>
 
-        <div className="platform-stats">
-          <div className="stat-item">
-            <span className="stat-number"><CountUp to={PLATFORM_STATS.farms} suffix="+" /></span>
-            <span className="stat-label"><L en="FARMS" te="ఫార్మ్‌లు" /></span>
-          </div>
-          <div className="stat-divider"></div>
-          <div className="stat-item">
-            <span className="stat-number"><CountUp to={PLATFORM_STATS.ponds} suffix="+" /></span>
-            <span className="stat-label"><L en="PONDS" te="చెరువులు" /></span>
-          </div>
-          <div className="stat-divider hidden-mobile"></div>
-          <div className="stat-item">
-            <span className="stat-number"><CountUp to={PLATFORM_STATS.acres} suffix="+" /></span>
-            <span className="stat-label"><L en="ACRES" te="ఎకరాలు" /></span>
-          </div>
-          <div className="stat-divider"></div>
-          <div className="stat-item">
-            <span className="stat-number"><CountUp to={PLATFORM_STATS.languages} /></span>
-            <span className="stat-label"><L en="LANGUAGES" te="భాషలు" /></span>
-          </div>
-        </div>
+        <p className="hero-trust">
+          <L en="Works offline · 8 Indian languages · Free to start" te="ఆఫ్‌లైన్ · 8 భారతీయ భాషలు · ఉచితంగా ప్రారంభం" />
+        </p>
       </div>
 
       <style>{`
@@ -219,6 +193,16 @@ export default function Hero() {
         .dl-text small { font-size: 13px; font-weight: 500; opacity: 0.9; margin-top: 4px; }
         .dl-text span[lang="te"] { line-height: 1.5; }
 
+        .hero-trust {
+          margin: 4px 0 0;
+          font-family: var(--font-main);
+          font-size: 14px;
+          line-height: 1.5;
+          font-weight: 500;
+          color: #52647A;
+          text-align: center;
+        }
+
         .hero-visual {
           width: 100%;
           display: flex;
@@ -242,47 +226,6 @@ export default function Hero() {
 
         .hero-img-combined:hover {
           transform: translateY(-5px);
-        }
-
-        .platform-stats {
-          width: 100%;
-          max-width: 900px;
-          margin: 32px auto 0;
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          padding: 0 20px;
-        }
-
-        .stat-item {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          gap: 4px;
-          flex: 1;
-        }
-
-        .stat-number {
-          font-family: var(--font-main);
-          font-size: 26px;
-          font-weight: 700;
-          color: #017FE3;
-          line-height: 1.1;
-        }
-
-        .stat-label {
-          font-family: var(--font-main);
-          font-size: 12px;
-          font-weight: 600;
-          color: #52647A;
-          letter-spacing: 1px;
-          text-transform: uppercase;
-        }
-
-        .stat-divider {
-          width: 1px;
-          height: 28px;
-          background-color: rgba(0, 0, 0, 0.08);
         }
 
         @media (max-width: 1100px) {
@@ -344,7 +287,7 @@ export default function Hero() {
           .hero-subtitle { order: 2; }
           .hero-visual { order: 3; }
           .hero-cta-group { order: 4; }
-          .platform-stats { order: 5; }
+          .hero-trust { order: 5; }
           .hero-cta-group {
             flex-direction: row;
             flex-wrap: nowrap;
@@ -370,34 +313,6 @@ export default function Hero() {
             transform: none;
           }
           
-          .platform-stats {
-            display: grid;
-            grid-template-columns: 1fr 1px 1fr;
-            grid-template-rows: auto auto;
-            gap: 24px 0;
-            margin-top: 40px;
-            padding: 0;
-            width: 100%;
-            max-width: 320px;
-          }
-          
-          .stat-item {
-            flex: none;
-            width: 100%;
-          }
-          
-          .stat-number {
-            font-size: 22px;
-          }
-          
-          .stat-divider {
-            height: 100%;
-            margin: 0 auto;
-          }
-          
-          .stat-divider.hidden-mobile {
-            display: none;
-          }
         }
 
         @media (max-width: 380px) {
@@ -427,7 +342,7 @@ export default function Hero() {
           .hero-subtitle { text-align: left; margin-left: 0; margin-right: 0; max-width: 520px; }
           .hero-cta-group { justify-content: flex-start; }
           .hero-visual { padding: 0; margin-top: 0; justify-content: flex-end; }
-          .platform-stats { grid-column: 1 / -1; max-width: 1000px; margin-top: 8px; }
+          .hero-trust { grid-column: 1 / -1; margin-top: 0; }
         }
       `}</style>
     </section>
