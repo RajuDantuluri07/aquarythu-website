@@ -236,7 +236,7 @@ export default function DayTour() {
       <div className="dt-line" role="tablist" aria-label="A day on your farm">
         {MOMENTS.map((x, i) => (
           <button type="button" role="tab" key={x.title.en} id={`dt-tab-${i}`} aria-selected={cur === i} aria-controls="dt-panel"
-            className={`dt-step${cur === i ? ' on' : ''}`} onClick={() => setCur(i)}>
+            data-track="tour_step" data-label={String(i + 1)} className={`dt-step${cur === i ? ' on' : ''}`} onClick={() => setCur(i)}>
             <i className="dt-dot" aria-hidden="true" />
             <b lang={te}>{x.time[lang]}</b>
             <span lang={te}>{x.title[lang]}</span>

@@ -1,28 +1,23 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { useLang } from "./LangProvider";
+import { useHeroFocus } from "./HeroFocus";
 
 const WORDS = {
   en: ["feed", "FCR", "profit"],
   te: ["ఫీడ్", "FCR", "లాభం"],
 };
 
-// Headline "Know your [feed → FCR → profit]." – only the word changes.
+// Headline "Know your [feed → FCR → profit]." – the word follows the hero focus,
+// which the demo card below also follows.
 export default function RotatingWord() {
   const { lang } = useLang();
+  const { focus } = useHeroFocus();
   const words = WORDS[lang] || WORDS.en;
-  const [i, setI] = useState(0);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setInterval(() => setI((n) => (n + 1) % 3), 2200);
-    return () => clearInterval(id);
-  }, []);
 
   return (
     <span className="rw" aria-hidden="true">
-      <span key={`${lang}-${i}`} className="rw-word">{words[i]}</span>
+      <span key={`${lang}-${focus}`} className="rw-word">{words[focus]}</span>
       <style>{`
         .rw { display: inline-block; color: var(--color-primary); }
         .rw-word { display: inline-block; animation: rw-in 0.4s ease both; }

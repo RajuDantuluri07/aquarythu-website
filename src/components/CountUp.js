@@ -18,7 +18,7 @@ export default function CountUp({ to, suffix = '' }) {
       const start = performance.now();
       const dur = 1400;
       const tick = (now) => {
-        const t = Math.min((now - start) / dur, 1);
+        const t = Math.min(Math.max((now - start) / dur, 0), 1);
         setValue(Math.round(to * (1 - Math.pow(1 - t, 3))));
         if (t < 1) raf = requestAnimationFrame(tick);
       };
